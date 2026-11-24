@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hotel Marina Copán | Elegancia Colonial & Herencia Maya en Copán Ruinas</title>
+  <meta name="description"
+    content="Hotel Marina Copán. 54 habitaciones y suites coloniales en el corazón histórico de Copán Ruinas, Honduras. Fundado en 1948. Restaurante Glifos, Welchez Cafe y Centro de Convenciones de 1,219 m²." />
+
+  <!-- Favicon / Isotipo -->
+  <link rel="icon" type="image/png" href="assets/logos/isotipo.png" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              primary: '#A81C53',
+              'primary-vibrant': '#D81B60',
+              'primary-dark': '#871440',
+              'primary-light': '#C42D69',
+              secondary: '#535559',
+              'secondary-dark': '#1E1F21',
+              'secondary-light': '#76787C',
+              cacao: '#161413',
+              'cacao-card': '#201D1B',
+              pearl: '#F8F9FA',
+              sand: '#F4F1EA',
+              gold: '#B8966C'
+            }
+          },
+          fontFamily: {
+            serif: ['Playfair Display', 'Cormorant Garamond', 'Georgia', 'serif'],
+            display: ['Playfair Display', 'Cormorant Garamond', 'Georgia', 'serif'],
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom Master Styles -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body class="bg-white text-brand-secondary antialiased font-sans selection:bg-brand-primary selection:text-white">
+
+  <!-- Top Gradient Overlay -->
+  <div id="hero-nav-overlay"
+    class="fixed top-0 left-0 right-0 h-32 hero-nav-gradient pointer-events-none z-40 transition-opacity duration-500">
+  </div>
+
+  <!-- =======================================================================
+       1. NAVBAR MINIMALISTA & ELEGANTE (LOGO IMPONENTE)
+       ======================================================================= -->
+  <header id="main-nav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-5 bg-transparent">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-3 items-center">
+
+        <!-- Izquierda: Menú Hamburguesa -->
+        <div class="flex items-center justify-start">
+          <button id="menu-trigger-btn"
+            class="group flex items-center gap-2.5 py-2 px-1 focus:outline-none cursor-pointer" aria-label="Abrir Menú"
+            data-i18n-aria="nav_menu_aria">
+            <div id="menu-trigger-icon"
+              class="text-white group-hover:text-brand-primary transition-colors flex items-center">
+              <i data-lucide="menu" class="w-5 h-5"></i>
+            </div>
+            <span id="menu-trigger-text"
+              class="text-xs font-bold uppercase tracking-widest text-white group-hover:text-brand-primary transition-colors font-sans"
+              data-i18n="nav_menu">
+              Menú
+            </span>
+          </button>
+        </div>
+
+        <!-- Centro: Logo Marina Copán Centrado (Presencia Imponente) -->
+        <div class="flex items-center justify-center">
+          <a href="#" class="flex items-center group focus:outline-none py-1">
+            <img id="nav-logo-light" src="assets/logos/logo horizontal.png" alt="Hotel Marina Copán"
+              class="h-10 sm:h-12 md:h-14 w-auto object-contain brightness-0 invert transition-transform duration-300 group-hover:scale-105"
+              loading="lazy" decoding="async" />
+            <img id="nav-logo-dark" src="assets/logos/logo horizontal.png" alt="Hotel Marina Copán"
+              class="h-10 sm:h-12 md:h-14 w-auto object-contain hidden transition-transform duration-300 group-hover:scale-105"
+              loading="lazy" decoding="async" />
+          </a>
+        </div>
+
+        <!-- Derecha: Idioma + Reservar -->
+        <div class="flex items-center justify-end gap-2 sm:gap-3.5">
+
+          <!-- Switch Idioma Moderno -->
+          <div id="lang-toggle-container" class="lang-switch-modern font-sans" data-active-lang="es" role="group"
+            aria-label="Language switcher">
+            <div class="lang-switch-track">
+              <span class="lang-switch-indicator" aria-hidden="true"></span>
+              <button type="button" data-lang="es" class="lang-switch-btn is-active" aria-pressed="true">ES</button>
+              <button type="button" data-lang="en" class="lang-switch-btn" aria-pressed="false">EN</button>
+            </div>
+          </div>
+
+          <!-- Botón Reservar -->
+          <a href="/reservar"
+            onclick="if(window.location.protocol==='file:'){window.location.href='reservar.html';return false;}"
+            class="btn-primary-luxury btn-shimmer px-3.5 sm:px-6 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider shadow-md flex items-center gap-2 group">
+            <i data-lucide="calendar" class="w-3.5 h-3.5 hidden sm:inline"></i>
+            <span data-i18n="nav_book">Reservar</span>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+
+  <!-- =======================================================================
+       AUDIO DE FONDO - MÚSICA INSTRUMENTAL DE LOBBY (HOTEL MARINA COPÁN)
+       ======================================================================= -->
+  <audio id="lobby-music-audio" loop preload="auto">
+    <source src="assets/audio/lobby-music.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Control Flotante de Música Instrumental de Lobby -->
+  <button id="floating-lobby-pill" class="floating-lobby-pill group"
+    aria-label="Control de música instrumental de lobby" data-i18n-aria="lobby_music_aria"
+    title="Música Instrumental de Lobby" data-i18n-title="lobby_music_label">
+    <div id="floating-lobby-wave"
+      class="flex items-end gap-1 h-3.5 sound-wave-paused text-white group-hover:text-pink-200 transition-colors">
+      <span class="sound-wave-bar"></span>
+      <span class="sound-wave-bar"></span>
+      <span class="sound-wave-bar"></span>
+      <span class="sound-wave-bar"></span>
+    </div>
+    <span id="floating-lobby-label" class="text-xs font-semibold text-white/90 tracking-wide font-sans"
+      data-i18n="lobby_music_label">Música de Lobby</span>
+  </button>
+
+
+  <!-- =======================================================================
+       2. MODAL MENÚ FULLSCREEN (100vh) - NAVEGACIÓN Y DATOS OFICIALES (54 ESTANCIAS)
+       ======================================================================= -->
+  <div id="fullscreen-menu-overlay"
+    class="fixed inset-0 z-[100] hidden items-center justify-center p-6 md:p-12 overflow-y-auto fullscreen-menu-overlay vignette-effect">
+
+    <div class="absolute inset-0 -z-10 overflow-hidden">
+      <img src="assets/fotografias/areas-comunes/pasillos, jardines y techos (1).webp"
+        alt="Patios y corredores coloniales Hotel Marina Copán" class="w-full h-full object-cover scale-105 blur-sm"
+        loading="lazy" decoding="async" />
+      <div class="absolute inset-0 bg-black/80"></div>
+    </div>
+
+    <button id="fullscreen-menu-close"
+      class="absolute top-6 sm:top-10 right-6 sm:right-10 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center text-white transition-colors focus:outline-none z-20 cursor-pointer"
+      aria-label="Cerrar Menú" data-i18n-aria="nav_close_menu_aria">
+      <i data-lucide="x" class="w-6 h-6"></i>
+    </button>
+
+    <div class="max-w-6xl w-full mx-auto my-auto relative z-10 text-white">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+
+        <div class="lg:col-span-7 space-y-6 sm:space-y-8">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-px bg-brand-primary"></span>
+            <span class="text-[11px] uppercase tracking-widest text-brand-primary font-bold font-sans"
+              data-i18n="menu_kicker">Hotel Marina Copán • Desde 1948</span>
+          </div>
+
+          <nav class="space-y-3 sm:space-y-4">
+            <div class="menu-item-cascade">
+              <a href="#historia"
+                class="fullscreen-nav-link inline-flex items-baseline gap-3 text-2xl sm:text-3xl lg:text-4xl font-bold font-editorial-serif text-white hover:text-brand-primary transition-all duration-300 hover:translate-x-2.5">
+                <span class="text-xs font-sans font-bold text-brand-primary tracking-widest opacity-80">01.</span>
+                <span data-i18n="menu_01">Herencia &amp; Legado (Fundado en 1948)</span>
+              </a>
+            </div>
+            <div class="menu-item-cascade">
+              <a href="#habitaciones"
+                class="fullscreen-nav-link inline-flex items-baseline gap-3 text-2xl sm:text-3xl lg:text-4xl font-bold font-editorial-serif text-white hover:text-brand-primary transition-all duration-300 hover:translate-x-2.5">
+                <span class="text-xs font-sans font-bold text-brand-primary tracking-widest opacity-80">02.</span>
+                <span data-i18n="menu_02">Colección de Habitaciones (54 Estancias)</span>
+              </a>
+            </div>
+            <div class="menu-item-cascade">
+              <a href="#gastronomia"
+                class="fullscreen-nav-link inline-flex items-baseline gap-3 text-2xl sm:text-3xl lg:text-4xl font-bold font-editorial-serif text-white hover:text-brand-primary transition-all duration-300 hover:translate-x-2.5">
+                <span class="text-xs font-sans font-bold text-brand-primary tracking-widest opacity-80">03.</span>
+                <span data-i18n="menu_03">Restaurante Glifos (1991) &amp; Welchez Cafe</span>
+              </a>
+            </div>
+            <div class="menu-item-cascade">
+              <a href="#convenciones"
+                class="fullscreen-nav-link inline-flex items-baseline gap-3 text-2xl sm:text-3xl lg:text-4xl font-bold font-editorial-serif text-white hover:text-brand-primary transition-all duration-300 hover:translate-x-2.5">
+                <span class="text-xs font-sans font-bold text-brand-primary tracking-widest opacity-80">04.</span>
+                <span data-i18n="menu_04">Centro de Convenciones (1,219 m² • 800 pax)</span>
+              </a>
+            </div>
+            <div class="menu-item-cascade">
+              <a href="#experiencias"
+                class="fullscreen-nav-link inline-flex items-baseline gap-3 text-2xl sm:text-3xl lg:text-4xl font-bold font-editorial-serif text-white hover:text-brand-primary transition-all duration-300 hover:translate-x-2.5">
+                <span class="text-xs font-sans font-bold text-brand-primary tracking-widest opacity-80">05.</span>
+                <span data-i18n="menu_05">Experiencias &amp; ¿Qué hacer en Copán?</span>
+              </a>
+            </div>
+            <div class="menu-item-cascade">
+              <a href="#testimonios"
+                class="fullscreen-nav-link inline-flex items-baseline gap-3 text-2xl sm:text-3xl lg:text-4xl font-bold font-editorial-serif text-white hover:text-brand-primary transition-all duration-300 hover:translate-x-2.5">
+                <span class="text-xs font-sans font-bold text-brand-primary tracking-widest opacity-80">06.</span>
+                <span data-i18n="menu_06">Opiniones de Huéspedes</span>
+              </a>
+            </div>
+          </nav>
+
+          <div
+            class="pt-6 border-t border-white/15 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-neutral-300 font-ui-sans">
+            <div>
+              <span class="block font-bold text-white uppercase tracking-wider text-[11px] mb-1"
+                data-i18n="menu_contact_title">Contacto Corporativo &amp; MICE</span>
+              <p>+504 9979-8531</p>
+              <p class="text-neutral-400">ventas@hotelmarinacopan.com</p>
+            </div>
+            <div>
+              <span class="block font-bold text-white uppercase tracking-wider text-[11px] mb-1"
+                data-i18n="menu_location_title">Ubicación Oficial</span>
+              <p data-i18n="menu_location_value">Frente al Parque Central, Copán Ruinas, Honduras</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hidden lg:block lg:col-span-5">
+          <div class="bg-white/10 p-3 rounded-2xl border border-white/20 backdrop-blur-md shadow-2xl cursor-zoom-in"
+            data-lightbox-src="assets/fotografias/habitaciones/suites-ejecutivas/SUITE EJECUTIVA (1).webp"
+            data-lightbox-title="Suite Ejecutiva Copán (68 m²)" data-i18n-lightbox-title="menu_card_title">
+            <div class="relative h-96 rounded-xl overflow-hidden">
+              <img src="assets/fotografias/habitaciones/suites-ejecutivas/SUITE EJECUTIVA (1).webp"
+                alt="Suite Colonial Hotel Marina Copán" class="w-full h-full object-cover" loading="lazy"
+                decoding="async" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent"></div>
+
+              <div class="absolute bottom-4 left-4 right-4 text-white">
+                <span
+                  class="inline-block bg-brand-primary text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-1 font-sans"
+                  data-i18n="menu_card_badge">Alojamiento de 4 Estrellas</span>
+                <h4 class="text-lg font-bold font-editorial-serif" data-i18n="menu_card_title">Suite Ejecutiva Copán (68
+                  m²)</h4>
+                <p class="text-xs font-serif italic text-neutral-300 mt-0.5" data-i18n="menu_card_quote">"Tercera planta
+                  con balcón privado y vistas al sur del valle"</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+
+  <!-- =======================================================================
+       3. HERO SECTION (Video Optimizado, Clima en Tiempo Real & Popovers Z-[999])
+       ======================================================================= -->
+  <section class="relative min-h-screen flex items-center justify-center pt-28 pb-36">
+
+    <!-- Native Local Video Background con Poster WebP -->
+    <div class="absolute inset-0 w-full h-full overflow-hidden z-0 pointer-events-none">
+      <video id="hero-bg-video" autoplay muted loop playsinline preload="metadata" poster="assets/hero-poster.webp"
+        class="absolute inset-0 w-full h-full object-cover z-0">
+        <source src="assets/hero-video.webm" type="video/webm" />
+      </video>
+      <div class="absolute inset-0 bg-gradient-to-b from-black/80 via-black/45 to-black/90"></div>
+    </div>
+
+    <!-- Hero Content -->
+    <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white mt-4 sm:mt-8">
+
+      <!-- WIDGET DEL CLIMA (SUTILEZA ABSOLUTA & DIGITAL HOROLOGY) -->
+      <div id="weather-widget"
+        class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white/90 text-[11px] uppercase tracking-widest font-sans mb-6 shadow-sm hover:bg-white/20 transition-all cursor-default">
+        <i data-lucide="sun-medium" id="weather-icon" class="w-3.5 h-3.5 text-amber-300"></i>
+        <span class="font-medium tracking-wider"><span id="weather-temp" class="font-bold text-white">26°C</span> •
+          Copán Ruinas</span>
+      </div>
+
+      <h1
+        class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold font-editorial-serif tracking-tight leading-[1.08] mb-6 text-white hero-text-shadow"
+        data-i18n-html="hero_title_html">
+        La Esencia del Mundo Maya y la <br class="hidden sm:inline" />
+        <span class="italic font-normal font-serif text-white">elegancia colonial</span>
+      </h1>
+
+      <p class="max-w-2xl mx-auto text-base sm:text-lg font-serif text-white leading-relaxed font-normal mb-10 hero-sub-shadow"
+        data-i18n="hero_subtitle">
+        Cincuenta y cuatro estancias de reposo y serenidad en el epicentro arqueológico de Centroamérica.
+      </p>
+
+      <!-- Botón Hero: Consultar Disponibilidad -->
+      <div id="reservas" class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
+        <a href="/reservar"
+          onclick="if(window.location.protocol==='file:'){window.location.href='reservar.html';return false;}"
+          class="btn-primary-luxury btn-shimmer px-8 sm:px-11 py-4 sm:py-4.5 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-widest shadow-2xl hover:shadow-brand-primary/50 transition-all duration-300 flex items-center justify-center gap-3 group scale-100 hover:scale-105 active:scale-95 cursor-pointer">
+          <i data-lucide="calendar" class="w-4 h-4 text-white transition-transform group-hover:scale-110"></i>
+          <span data-i18n="hero_cta">Consultar Disponibilidad</span>
+          <i data-lucide="arrow-right"
+            class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1.5"></i>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- =======================================================================
+       4. SECCIÓN HISTORIA & LEGADO (Mosaico Arquitectónico Asimétrico WebP)
+       ======================================================================= -->
+  <section id="historia" class="py-24 sm:py-32 bg-white relative overflow-hidden">
+
+    <!-- 1 Solo Orbe Sutil de 460px -->
+    <div class="pointer-events-none absolute inset-0 overflow-hidden z-0">
+      <div class="ambient-glow-orb-single"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+
+        <div class="lg:col-span-6 space-y-6 reveal-stagger">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-px bg-brand-primary"></span>
+            <span class="kicker-tag" data-i18n="hist_kicker">Herencia &amp; Tradición Desde 1948</span>
+          </div>
+
+          <h2
+            class="text-3xl sm:text-4xl lg:text-5xl font-bold font-editorial-serif text-neutral-900 tracking-tight leading-[1.15]"
+            data-i18n-html="hist_title_html">
+            El primer hotel oficial de Copán, <br />
+            <span class="italic font-normal font-serif text-brand-primary">un capítulo vivo</span> de la historia maya.
+          </h2>
+
+          <p class="text-sm sm:text-base text-[#535559] leading-relaxed font-ui-sans" data-i18n-html="hist_p1_html">
+            Fundado en <strong>1948</strong> por <strong>Don Raúl Welchez y Doña Marinita Villamil</strong>, el Hotel
+            Marina Copán nació para brindar albergue y hospitalidad a los primeros arqueólogos e investigadores
+            internacionales —incluyendo al célebre mayista <em>Sylvanus Morley</em>— que llegaron a descifrar los
+            enigmas de la civilización maya.
+          </p>
+
+          <p class="text-sm sm:text-base text-[#535559] leading-relaxed font-ui-sans" data-i18n-html="hist_p2_html">
+            A lo largo de más de siete décadas, este complejo de cuatro estrellas ha preservado sus suelos de baldosas
+            artesanales, techos de teja y vigas de madera, y paredes de adobe extra anchas, habiendo sido anfitrión de
+            dignatarios de impacto mundial como la <strong>princesa Sayako de Japón</strong> y <strong>John F. Kennedy
+              Jr.</strong> en su histórica <em>Suite 259</em>.
+          </p>
+
+          <!-- Métricas Verificadas: 54 ESTANCIAS -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-neutral-100 font-ui-sans">
+            <div
+              class="group p-3 rounded-xl bg-white/70 backdrop-blur-sm border border-neutral-100 hover:bg-white transition-all duration-300 shadow-sm">
+              <span
+                class="block text-3xl font-extrabold text-brand-primary group-hover:scale-105 transition-transform">1948</span>
+              <span class="text-[11px] uppercase tracking-wider text-neutral-500 font-semibold block mt-0.5"
+                data-i18n="hist_stat1_label">Fundación</span>
+            </div>
+            <div
+              class="group p-3 rounded-xl bg-white/70 backdrop-blur-sm border border-neutral-100 hover:bg-white transition-all duration-300 shadow-sm">
+              <span
+                class="block text-3xl font-extrabold text-brand-primary group-hover:scale-105 transition-transform">54</span>
+              <span class="text-[11px] uppercase tracking-wider text-neutral-500 font-semibold block mt-0.5"
+                data-i18n="hist_stat2_label">Estancias</span>
+            </div>
+            <div
+              class="group p-3 rounded-xl bg-white/70 backdrop-blur-sm border border-neutral-100 hover:bg-white transition-all duration-300 shadow-sm">
+              <span
+                class="block text-3xl font-extrabold text-brand-primary group-hover:scale-105 transition-transform">1,219
+                m²</span>
+              <span class="text-[11px] uppercase tracking-wider text-neutral-500 font-semibold block mt-0.5"
+                data-i18n="hist_stat3_label">Convenciones</span>
+            </div>
+          </div>
+
+          <!-- Cita de los Fundadores -->
+          <div
+            class="relative bg-white/90 backdrop-blur-md p-6 rounded-2xl border-l-4 border-brand-primary mt-6 overflow-hidden shadow-sm">
+            <span
+              class="absolute -right-2 -bottom-6 text-8xl font-serif text-neutral-200/60 select-none pointer-events-none leading-none">“</span>
+            <p class="font-serif italic text-sm text-neutral-800 leading-relaxed relative z-10" data-i18n="hist_quote">
+              "El Hotel Marina Copán conserva el alma noble de nuestra tierra. Aquí el tiempo se detiene para apreciar
+              la belleza eterna de Copán."
+            </p>
+            <span
+              class="block text-[11px] font-bold uppercase tracking-wider text-brand-primary font-sans mt-3 relative z-10"
+              data-i18n="hist_quote_author">— Raúl Welchez &amp; Marinita Villamil, Fundadores (1948)</span>
+          </div>
+        </div>
+
+        <!-- MOSAICO FOTOGRÁFICO ASIMÉTRICO (DYNAMIC CROSSFADE & LIGHTBOX GLOBAL) -->
+        <div class="lg:col-span-6 relative">
+
+          <div class="grid grid-cols-12 gap-3 sm:gap-4 relative items-center">
+
+            <!-- Silueta 1: Arco Colonial de Medio Punto (Piscina & Patios) -->
+            <div class="col-span-7 space-y-2">
+              <div
+                class="mosaic-img-card crossfade-frame reveal-image stagger-delay-1 arch-colonial-frame aspect-[3/4] w-full"
+                data-crossfade-delay="0" data-lightbox-src="assets/fotografias/areas-comunes/piscina (10).webp"
+                data-lightbox-title="Patios &amp; Piscina Colonial (Hotel Marina Copán)"
+                data-lightbox-gallery='["assets/fotografias/areas-comunes/piscina (10).webp", "assets/fotografias/areas-comunes/piscina (13).webp", "assets/fotografias/areas-comunes/piscina (18).webp", "assets/fotografias/areas-comunes/pasillos, jardines y techos (2).webp", "assets/fotografias/areas-comunes/lobby y entrada (1).webp"]'>
+
+                <div class="crossfade-layers">
+                  <img src="assets/fotografias/areas-comunes/piscina (10).webp"
+                    alt="Patios y piscina colonial Hotel Marina Copán" class="crossfade-layer active" loading="lazy"
+                    decoding="async" />
+                  <img src="assets/fotografias/areas-comunes/piscina (13).webp" alt="Piscina y arquitectura colonial"
+                    class="crossfade-layer" loading="lazy" decoding="async" />
+                  <img src="assets/fotografias/areas-comunes/piscina (18).webp" alt="Jardines y piscina tropical"
+                    class="crossfade-layer" loading="lazy" decoding="async" />
+                </div>
+
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent pointer-events-none z-10">
+                </div>
+
+                <div
+                  class="absolute bottom-3.5 left-3.5 right-3.5 text-white flex items-center justify-between pointer-events-none z-20">
+                  <span
+                    class="text-[10px] font-bold uppercase tracking-wider bg-black/40 backdrop-blur-md px-2.5 py-0.5 rounded-full font-sans">
+                    Piscina &amp; Patios
+                  </span>
+                  <span class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center text-white"><i
+                      data-lucide="zoom-in" class="w-3.5 h-3.5"></i></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Columna Derecha con Formas Asimétricas -->
+            <div class="col-span-5 space-y-3 sm:space-y-4">
+
+              <!-- Silueta 2: Pórtico Diagonal Opuesto (Galerías Coloniales) -->
+              <div
+                class="mosaic-img-card crossfade-frame reveal-image stagger-delay-2 arch-editorial-offset aspect-square w-full"
+                data-crossfade-delay="1800"
+                data-lightbox-src="assets/fotografias/areas-comunes/pasillos, jardines y techos (2).webp"
+                data-lightbox-title="Galerías Exteriores con Vigas de Madera y Arcilla"
+                data-lightbox-gallery='["assets/fotografias/areas-comunes/pasillos, jardines y techos (2).webp", "assets/fotografias/areas-comunes/pasillos, jardines y techos (1).webp", "assets/fotografias/areas-comunes/pasillos, jardines y techos (5).webp", "assets/fotografias/areas-comunes/piscina (10).webp"]'>
+
+                <div class="crossfade-layers">
+                  <img src="assets/fotografias/areas-comunes/pasillos, jardines y techos (2).webp"
+                    alt="Galerías y corredores coloniales con vistas a los jardines" class="crossfade-layer active"
+                    loading="lazy" decoding="async" />
+                  <img src="assets/fotografias/areas-comunes/pasillos, jardines y techos (1).webp"
+                    alt="Corredores de arcilla y vigas de madera" class="crossfade-layer" loading="lazy"
+                    decoding="async" />
+                  <img src="assets/fotografias/areas-comunes/pasillos, jardines y techos (5).webp"
+                    alt="Patios coloniales históricos" class="crossfade-layer" loading="lazy" decoding="async" />
+                </div>
+
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none z-10">
+                </div>
+                <div
+                  class="absolute bottom-2.5 left-2.5 right-2.5 text-white flex items-center justify-between pointer-events-none z-20">
+                  <span
+                    class="text-[9px] font-bold uppercase tracking-wider bg-black/40 backdrop-blur-md px-2 py-0.5 rounded-full font-sans">
+                    Galerías
+                  </span>
+                  <span class="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center text-white"><i
+                      data-lucide="zoom-in" class="w-3 h-3"></i></span>
+                </div>
+              </div>
+
+              <!-- Silueta 4: Arco Invertido Base Curva (Lobby Noble) -->
+              <div
+                class="mosaic-img-card crossfade-frame reveal-image stagger-delay-3 arch-inverted-frame aspect-[4/3] w-full"
+                data-crossfade-delay="3600"
+                data-lightbox-src="assets/fotografias/areas-comunes/lobby y entrada (1).webp"
+                data-lightbox-title="Lobby Histórico &amp; Arcos de Piedra"
+                data-lightbox-gallery='["assets/fotografias/areas-comunes/lobby y entrada (1).webp", "assets/fotografias/areas-comunes/lobby y entrada (3).webp", "assets/fotografias/areas-comunes/lobby y entrada (5).webp", "assets/fotografias/areas-comunes/piscina (10).webp"]'>
+
+                <div class="crossfade-layers">
+                  <img src="assets/fotografias/areas-comunes/lobby y entrada (1).webp"
+                    alt="Lobby histórico y entrada colonial" class="crossfade-layer active" loading="lazy"
+                    decoding="async" />
+                  <img src="assets/fotografias/areas-comunes/lobby y entrada (3).webp"
+                    alt="Arcos de piedra y lobby colonial" class="crossfade-layer" loading="lazy" decoding="async" />
+                  <img src="assets/fotografias/areas-comunes/lobby y entrada (5).webp"
+                    alt="Detalles arquitectónicos de recepción" class="crossfade-layer" loading="lazy"
+                    decoding="async" />
+                </div>
+
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none z-10">
+                </div>
+                <div
+                  class="absolute bottom-2.5 left-2.5 right-2.5 text-white flex items-center justify-between pointer-events-none z-20">
+                  <span
+                    class="text-[9px] font-bold uppercase tracking-wider bg-black/40 backdrop-blur-md px-2 py-0.5 rounded-full font-sans">
+                    Lobby Noble
+                  </span>
+                  <span class="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center text-white"><i
+                      data-lucide="zoom-in" class="w-3 h-3"></i></span>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Silueta 3: Óculo Circular Flotante (Jardines Botánicos) -->
+            <div
+              class="mosaic-img-card crossfade-frame reveal-image stagger-delay-4 arch-oculo-frame w-28 h-28 sm:w-36 sm:h-36 absolute -bottom-4 left-7/12 -translate-x-1/2 z-20"
+              data-crossfade-delay="2700"
+              data-lightbox-src="assets/fotografias/areas-comunes/pasillos, jardines y techos (10).webp"
+              data-lightbox-title="Jardines Botánicos &amp; Patios Interiores"
+              data-lightbox-gallery='["assets/fotografias/areas-comunes/pasillos, jardines y techos (10).webp", "assets/fotografias/areas-comunes/pasillos, jardines y techos (42).webp", "assets/fotografias/areas-comunes/pasillos, jardines y techos (4).webp", "assets/fotografias/areas-comunes/piscina (10).webp"]'>
+
+              <div class="crossfade-layers">
+                <img src="assets/fotografias/areas-comunes/pasillos, jardines y techos (10).webp"
+                  alt="Jardines coloniales y naturaleza exuberante" class="crossfade-layer active" loading="lazy"
+                  decoding="async" />
+                <img src="assets/fotografias/areas-comunes/pasillos, jardines y techos (42).webp"
+                  alt="Patios interiores botánicos" class="crossfade-layer" loading="lazy" decoding="async" />
+                <img src="assets/fotografias/areas-comunes/pasillos, jardines y techos (4).webp"
+                  alt="Vegetación tropical y arcilla" class="crossfade-layer" loading="lazy" decoding="async" />
+              </div>
+
+              <div
+                class="absolute inset-0 bg-black/20 hover:bg-transparent transition-colors flex items-center justify-center text-white z-10 pointer-events-none">
+                <i data-lucide="zoom-in" class="w-5 h-5 drop-shadow-md"></i>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Badge Distintivo de Historia -->
+          <div class="mt-8 flex justify-center">
+            <div
+              class="bg-white/95 backdrop-blur-md px-5 py-2.5 rounded-full shadow-luxury-subtle border border-neutral-200/80 flex items-center gap-2.5 whitespace-nowrap">
+              <i data-lucide="award" class="w-4 h-4 text-brand-primary"></i>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-neutral-800 font-sans"
+                data-i18n="hist_badge">Primer Hotel Oficial de Copán Ruinas • Fundado en 1948</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- =======================================================================
+       5. SECCIÓN HABITACIONES (54 Estancias Oficiales • Desayuno Incluido)
+       ======================================================================= -->
+  <section id="habitaciones" class="py-24 sm:py-32 bg-brand-pearl relative overflow-hidden">
+
+    <!-- 1 Solo Orbe Sutil de 460px -->
+    <div class="pointer-events-none absolute inset-0 overflow-hidden z-0">
+      <div class="ambient-glow-orb-single"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal-stagger">
+        <div class="flex items-center justify-center gap-2 mb-2">
+          <span class="w-6 h-px bg-brand-primary"></span>
+          <span class="kicker-tag" data-i18n="rooms_kicker">Alojamiento Corporativo &amp; de Lujo</span>
+          <span class="w-6 h-px bg-brand-primary"></span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-editorial-serif text-neutral-900 tracking-tight mb-3"
+          data-i18n="rooms_title">
+          Colección de 54 Habitaciones &amp; Suites
+        </h2>
+        <p class="text-xs sm:text-sm text-[#535559] leading-relaxed font-ui-sans" data-i18n="rooms_subtitle">
+          54 estancias (37 Coloniales, 12 Premium Deluxe, 2 Suites Ejecutivas, 1 Suite Familiar, 1 Suite Luna de Miel y
+          1 Gran Suite Presidencial) con ventanas insonorizadas, Smart TVs, Wi-Fi de alta velocidad y desayuno buffet
+          incluido.
+        </p>
+
+        <!-- Filtros con Píldora Deslizante -->
+        <div class="flex justify-center mt-7">
+          <div class="filter-tabs-wrapper font-ui-sans bg-white/80 backdrop-blur-md shadow-sm">
+            <div id="filter-pill" class="filter-pill-indicator"></div>
+            <button class="filter-tab-btn active" data-filter="all" data-i18n="rooms_filter_all">Todas (54)</button>
+            <button class="filter-tab-btn" data-filter="colonial" data-i18n="rooms_filter_colonial">Coloniales
+              (37)</button>
+            <button class="filter-tab-btn" data-filter="premium" data-i18n="rooms_filter_premium">Premium (12)</button>
+            <button class="filter-tab-btn" data-filter="suites" data-i18n="rooms_filter_suites">Suites (5)</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="rooms-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"></div>
+
+      <div
+        class="mt-14 bg-white/95 backdrop-blur-md rounded-2xl p-6 sm:p-8 border border-neutral-200/80 shadow-luxury-subtle flex flex-col md:flex-row items-center justify-between gap-6 font-ui-sans">
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 rounded-xl bg-pink-50 flex items-center justify-center text-brand-primary shrink-0">
+            <i data-lucide="shield-check" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h4 class="text-base font-bold text-neutral-900" data-i18n="rooms_corp_title">¿Requiere bloques corporativos
+              para convenciones o bodas?</h4>
+            <p class="text-xs text-[#535559] mt-0.5" data-i18n="rooms_corp_desc">Disponemos de tarifas preferenciales
+              para grupos, servicios de lavandería y traslados ejecutivos desde San Pedro Sula.</p>
+          </div>
+        </div>
+        <a href="/reservar"
+          onclick="if(window.location.protocol==='file:'){window.location.href='reservar.html';return false;}"
+          class="btn-primary-luxury btn-shimmer px-5 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider whitespace-nowrap"
+          data-i18n="rooms_corp_cta">
+          Cotizar Bloques
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- =======================================================================
+       6. SECCIÓN GASTRONOMÍA & CAFÉ (Glifos 1991, Welchez Cafe & Jaguar Venado)
+       ======================================================================= -->
+  <section id="gastronomia" class="py-24 sm:py-32 bg-brand-cacao text-white relative overflow-hidden">
+
+    <!-- 1 Solo Orbe Sutil Dark de 480px -->
+    <div class="pointer-events-none absolute inset-0 overflow-hidden z-0">
+      <div class="ambient-glow-orb-single-dark"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+
+        <div class="lg:col-span-6 relative reveal-stagger">
+          <div
+            class="gallery-card crossfade-frame reveal-image stagger-delay-1 shadow-luxury-card h-80 sm:h-[460px] rounded-2xl border border-neutral-700/60 cursor-zoom-in"
+            data-crossfade-delay="1400" data-lightbox-src="assets/fotografias/areas-comunes/restaurante (1).webp"
+            data-lightbox-title="Restaurante Glifos (Desde 1991) • Hotel Marina Copán"
+            data-lightbox-gallery='["assets/fotografias/areas-comunes/restaurante (1).webp", "assets/fotografias/areas-comunes/restaurante (2).webp", "assets/fotografias/areas-comunes/restaurante (5).webp", "assets/fotografias/areas-comunes/bar (1).webp"]'>
+
+            <div class="crossfade-layers">
+              <img src="assets/fotografias/areas-comunes/restaurante (1).webp"
+                alt="Restaurante Glifos Cazuela de Cerdo y Carnes de Autor" class="crossfade-layer active"
+                loading="lazy" decoding="async" />
+              <img src="assets/fotografias/areas-comunes/restaurante (2).webp"
+                alt="Restaurante Glifos Salón Colonial y Buffet Diario" class="crossfade-layer" loading="lazy"
+                decoding="async" />
+              <img src="assets/fotografias/areas-comunes/restaurante (5).webp" alt="Cenas y Terraza Colonial Glifos"
+                class="crossfade-layer" loading="lazy" decoding="async" />
+            </div>
+
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent pointer-events-none z-10">
+            </div>
+
+            <div class="absolute bottom-6 left-6 right-6 text-white z-20 pointer-events-none">
+              <span
+                class="inline-block bg-brand-primary text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full text-white mb-2 font-sans"
+                data-i18n="gastro_badge">Restaurante Glifos • Desde 1991</span>
+              <h3 class="text-2xl sm:text-3xl font-bold font-editorial-serif" data-i18n="gastro_card_title">Cazuela de
+                Cerdo &amp; Desayuno Buffet Legendario</h3>
+            </div>
+          </div>
+
+          <div
+            class="hidden sm:flex crossfade-frame absolute -bottom-6 -right-4 p-3.5 bg-brand-cacao-card rounded-xl shadow-2xl border border-neutral-700/80 items-center gap-3.5 max-w-xs font-ui-sans badge-glow-pulse parallax-item cursor-zoom-in reveal-image stagger-delay-2"
+            data-speed="0.03" data-crossfade-delay="2800"
+            data-lightbox-src="assets/fotografias/areas-comunes/bar (1).webp"
+            data-lightbox-title="Welchez Cafe &amp; Jaguar Venado Bar"
+            data-lightbox-gallery='["assets/fotografias/areas-comunes/bar (1).webp", "assets/fotografias/areas-comunes/bar (2).webp"]'>
+
+            <div class="w-12 h-12 rounded-lg overflow-hidden shrink-0 relative">
+              <div class="crossfade-layers">
+                <img src="assets/fotografias/areas-comunes/bar (1).webp" alt="Café Welchez y Bar Jaguar Venado"
+                  class="crossfade-layer active" loading="lazy" decoding="async" />
+                <img src="assets/fotografias/areas-comunes/bar (2).webp" alt="Cócteles de Autor Jaguar Venado"
+                  class="crossfade-layer" loading="lazy" decoding="async" />
+              </div>
+            </div>
+            <div>
+              <span class="block text-xs font-bold text-white">Welchez Cafe</span>
+              <span class="block text-[10px] text-brand-gold font-bold" data-i18n="gastro_cafe_sub">Café Arábica de
+                Sombra</span>
+              <span class="text-[9px] text-neutral-400" data-i18n="gastro_cafe_alt">Finca Santa Isabel (1,000-1,300
+                msnm)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 space-y-6 reveal-stagger">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-px bg-brand-gold"></span>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-brand-gold font-sans"
+              data-i18n="gastro_kicker">Gastronomía de Excelencia</span>
+          </div>
+
+          <h2
+            class="text-3xl sm:text-4xl lg:text-5xl font-bold font-editorial-serif text-white tracking-tight leading-[1.15]"
+            data-i18n="gastro_title">
+            Más de tres décadas de tradición culinaria y café de altura.
+          </h2>
+
+          <p class="text-sm sm:text-base text-neutral-300 leading-relaxed font-ui-sans"
+            data-i18n-html="gastro_desc_html">
+            Inaugurado en <strong>1991</strong>, el <strong>Restaurante Glifos</strong> ofrece una mezcla experta de
+            cocina internacional y tesoros regionales, destacando cortes finos a la brasa y la <em>tradicional cazuela
+              de cerdo copaneca</em>, además de su célebre desayuno buffet diario (6:00 a.m. a 9:30 p.m.).
+          </p>
+
+          <div class="space-y-3 pt-2 font-ui-sans">
+            <div
+              class="flex items-start gap-3.5 p-3.5 rounded-xl bg-brand-cacao-card border border-neutral-800 hover:border-brand-primary/40 transition-colors">
+              <div
+                class="w-9 h-9 rounded-lg bg-brand-primary/20 text-brand-primary flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="utensils" class="w-4 h-4 text-brand-primary"></i>
+              </div>
+              <div>
+                <h4 class="text-xs font-bold text-white uppercase tracking-wider" data-i18n="gastro_item1_title">
+                  Restaurante Glifos (6:00 a.m. - 9:30 p.m.)</h4>
+                <p class="text-xs text-neutral-400 mt-0.5" data-i18n="gastro_item1_desc">Buffet matutino completo,
+                  carnes de autor y servicio en el patio colonial o salones climatizados.</p>
+              </div>
+            </div>
+
+            <div
+              class="flex items-start gap-3.5 p-3.5 rounded-xl bg-brand-cacao-card border border-neutral-800 hover:border-brand-primary/40 transition-colors">
+              <div
+                class="w-9 h-9 rounded-lg bg-brand-gold/20 text-brand-gold flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="coffee" class="w-4 h-4 text-brand-gold"></i>
+              </div>
+              <div>
+                <h4 class="text-xs font-bold text-white uppercase tracking-wider" data-i18n="gastro_item2_title">Welchez
+                  Cafe (6:30 a.m. - 9:30 p.m.)</h4>
+                <p class="text-xs text-neutral-400 mt-0.5" data-i18n="gastro_item2_desc">Frente al Parque Central:
+                  repostería fina, flanes de coco y opciones saludables de chocolate sin azúcar.</p>
+              </div>
+            </div>
+
+            <div
+              class="flex items-start gap-3.5 p-3.5 rounded-xl bg-brand-cacao-card border border-neutral-800 hover:border-brand-primary/40 transition-colors">
+              <div
+                class="w-9 h-9 rounded-lg bg-brand-primary/20 text-brand-primary flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="glass-water" class="w-4 h-4 text-brand-primary"></i>
+              </div>
+              <div>
+                <h4 class="text-xs font-bold text-white uppercase tracking-wider" data-i18n="gastro_item3_title">Jaguar
+                  Venado Bar (2:30 p.m. - 10:30 p.m.)</h4>
+                <p class="text-xs text-neutral-400 mt-0.5" data-i18n="gastro_item3_desc">Cócteles de autor, rones de
+                  reserva y selecta cava de vinos en un ambiente colonial íntimo.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-3 flex flex-wrap items-center gap-3 font-ui-sans">
+            <button id="open-menu-modal-btn"
+              class="btn-primary-luxury btn-shimmer px-5 py-3 rounded-xl text-xs font-bold uppercase tracking-wider shadow flex items-center gap-2 group cursor-pointer">
+              <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+              <span data-i18n="gastro_btn_menu">Consultar Carta Gastronómica</span>
+            </button>
+            <a id="reserve-table-wa-btn" href="https://wa.me/50494078165?text=Hola%2C%20deseo%20reservar%20una%20mesa%20en%20Restaurante%20Glifos"
+              target="_blank" rel="noopener noreferrer"
+              class="px-5 py-3 rounded-xl border border-neutral-700 text-xs font-bold uppercase tracking-wider text-neutral-300 hover:text-white hover:border-neutral-500 transition-colors flex items-center gap-2">
+              <i data-lucide="message-circle" class="w-3.5 h-3.5 text-emerald-400"></i>
+              <span data-i18n="gastro_btn_reserve">Reservar Mesa</span>
+            </a>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- =======================================================================
+       7. SECCIÓN CENTRO DE CONVENCIONES (1,219 m² • 800 Asistentes • 5 min del Hotel)
+       ======================================================================= -->
+  <section id="convenciones" class="py-24 sm:py-32 bg-brand-pearl relative overflow-hidden">
+
+    <!-- 1 Solo Orbe Sutil de 460px -->
+    <div class="pointer-events-none absolute inset-0 overflow-hidden z-0">
+      <div class="ambient-glow-orb-single"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal-stagger">
+        <div class="flex items-center justify-center gap-2 mb-2">
+          <span class="w-6 h-px bg-brand-primary"></span>
+          <span class="kicker-tag" data-i18n="conv_kicker">Infraestructura MICE Líder</span>
+          <span class="w-6 h-px bg-brand-primary"></span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-editorial-serif text-neutral-900 tracking-tight mb-3"
+          data-i18n="conv_title">
+          Centro de Convenciones Marina Copán
+        </h2>
+        <p class="text-xs sm:text-sm text-[#535559] leading-relaxed font-ui-sans" data-i18n-html="conv_subtitle_html">
+          El complejo de eventos más grande del occidente de Honduras: más de <strong>1,219 m²</strong> de espacio
+          modular con capacidad de hasta <strong>800 asistentes</strong>, a solo 5 minutos en automóvil del centro
+          histórico.
+        </p>
+      </div>
+
+      <!-- Bento Grid Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start font-ui-sans">
+
+        <!-- Bento 1: Salones Principales (Café, Cacao y Tabaco) -->
+        <div
+          class="bento-card lg:col-span-7 bg-white p-6 sm:p-8 flex flex-col justify-between min-h-[340px] shadow-luxury-subtle">
+          <div class="relative z-10">
+            <div class="flex items-center justify-between mb-4">
+              <span
+                class="text-xs font-bold text-brand-primary bg-pink-50 px-3 py-1 rounded-full uppercase tracking-wider"
+                data-i18n="conv_bento1_tag">Salones Café, Cacao &amp; Tabaco (820 m²)</span>
+              <span class="text-sm font-extrabold text-neutral-900 flex items-center gap-1"><i data-lucide="users"
+                  class="w-4 h-4 text-brand-primary"></i> <span data-i18n="conv_bento1_cap">800 Asistentes</span></span>
+            </div>
+            <h3 class="text-2xl font-bold font-editorial-serif text-neutral-900 mb-2" data-i18n="conv_bento1_title">
+              Paneles Insonorizados &amp; Salón Plenario</h3>
+            <p class="text-xs text-[#535559] leading-relaxed max-w-md" data-i18n="conv_bento1_desc">Capacidad para 750
+              personas en auditorio, 650 en cóctel o 500 en banquete. Divisible en 3 secciones independientes (Salón
+              Café 300 m², Cacao 300 m², Tabaco 220 m²) sin interferencia acústica.</p>
+          </div>
+
+          <div
+            class="relative h-48 sm:h-52 rounded-xl overflow-hidden mt-6 reveal-image stagger-delay-1 cursor-zoom-in group"
+            data-lightbox-src="assets/fotografias/areas-comunes/salones centro de convenciones.webp"
+            data-lightbox-title="Centro de Convenciones Marina Copán • Gran Salón Plenario"
+            data-i18n-lightbox-title="conv_bento1_lightbox">
+            <img src="assets/fotografias/areas-comunes/salones centro de convenciones.webp"
+              alt="Gran Sala de Conferencias y Salón de Banquete Centro de Convenciones Marina Copán"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy"
+              decoding="async" />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent pointer-events-none">
+            </div>
+            <div
+              class="absolute bottom-3 left-3 right-3 text-white flex items-center justify-between pointer-events-none">
+              <span
+                class="text-[10px] font-bold uppercase tracking-wider bg-black/50 backdrop-blur-md px-2.5 py-0.5 rounded-full font-sans"
+                data-i18n="conv_bento1_img_tag">
+                Salón Plenario • Banquete &amp; Convenciones • 800 Asistentes
+              </span>
+              <span class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center text-white"><i
+                  data-lucide="zoom-in" class="w-3.5 h-3.5"></i></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bento Form: Cotización Corporativa -->
+        <div class="bento-card lg:col-span-5 bg-white p-6 sm:p-8 shadow-luxury-subtle">
+          <div class="mb-5">
+            <span class="kicker-tag block mb-1" data-i18n="conv_form_kicker">Cotización Ejecutiva MICE</span>
+            <h3 class="text-2xl font-bold font-editorial-serif text-neutral-900" data-i18n="conv_form_title">Planifique
+              su Evento</h3>
+            <p class="text-xs text-[#535559] mt-0.5" data-i18n="conv_form_sub">Propuesta personalizada en menos de 24
+              horas hábiles.</p>
+          </div>
+
+          <form id="event-quote-form" class="space-y-3.5">
+            <div class="relative custom-popover-container">
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-neutral-600 mb-1"
+                data-i18n="conv_form_type">Tipo de Evento</label>
+
+              <button type="button" id="custom-event-trigger"
+                class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-neutral-200 bg-brand-pearl focus:bg-white text-xs font-bold text-neutral-800 cursor-pointer text-left">
+                <span id="selected-event-label" class="truncate" data-i18n="conv_form_opt1">Boda de Destino /
+                  Ceremonia</span>
+                <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-neutral-400 shrink-0 ml-1"></i>
+              </button>
+
+              <div id="custom-event-panel"
+                class="custom-popover-panel absolute top-full left-0 right-0 mt-1 bg-white/98 backdrop-blur-2xl rounded-xl p-2 border border-neutral-200/80 shadow-2xl font-ui-sans max-h-56 overflow-y-auto">
+                <div class="space-y-1 text-xs font-medium text-neutral-800">
+                  <div
+                    class="event-option-item flex items-center justify-between p-2 rounded-lg hover:bg-neutral-50 cursor-pointer transition-colors bg-neutral-50 text-[#A81C53]"
+                    data-value="Boda de Destino / Ceremonia">
+                    <span data-i18n="conv_form_opt1">Boda de Destino / Ceremonia</span>
+                    <i data-lucide="check" class="check-icon w-3.5 h-3.5 text-[#A81C53]"></i>
+                  </div>
+                  <div
+                    class="event-option-item flex items-center justify-between p-2 rounded-lg hover:bg-neutral-50 cursor-pointer transition-colors"
+                    data-value="Congreso Corporativo / Convención MICE">
+                    <span data-i18n="conv_form_opt2">Congreso Corporativo / Convención MICE</span>
+                    <i data-lucide="check" class="check-icon w-3.5 h-3.5 text-[#A81C53] opacity-0"></i>
+                  </div>
+                  <div
+                    class="event-option-item flex items-center justify-between p-2 rounded-lg hover:bg-neutral-50 cursor-pointer transition-colors"
+                    data-value="Reunión Social / Conmemorativa">
+                    <span data-i18n="conv_form_opt3">Reunión Social / Conmemorativa</span>
+                    <i data-lucide="check" class="check-icon w-3.5 h-3.5 text-[#A81C53] opacity-0"></i>
+                  </div>
+                  <div
+                    class="event-option-item flex items-center justify-between p-2 rounded-lg hover:bg-neutral-50 cursor-pointer transition-colors"
+                    data-value="Comité Diplomático / Institucional">
+                    <span data-i18n="conv_form_opt4">Comité Diplomático / Institucional</span>
+                    <i data-lucide="check" class="check-icon w-3.5 h-3.5 text-[#A81C53] opacity-0"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-neutral-600 mb-1"
+                  data-i18n="conv_form_pax">Nº Asistentes</label>
+                <input id="event-pax" type="number" min="10" max="800" placeholder="Hasta 800 pax"
+                  data-i18n-placeholder="conv_form_pax_ph" required
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 bg-brand-pearl focus:bg-white focus:border-brand-primary focus:ring-1 focus:ring-brand-primary outline-none text-xs font-semibold font-sans" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-neutral-600 mb-1"
+                  data-i18n="conv_form_date">Fecha Estimada</label>
+                <input id="event-date" type="text" placeholder="Ej. Noviembre 2026" data-i18n-placeholder="conv_form_date_ph" required
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 bg-brand-pearl focus:bg-white focus:border-brand-primary focus:ring-1 focus:ring-brand-primary outline-none text-xs font-semibold font-sans" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-neutral-600 mb-1"
+                data-i18n="conv_form_org">Nombre del Organizador</label>
+              <input id="event-organizer" type="text" placeholder="Nombre y Apellido / Organización" data-i18n-placeholder="conv_form_org_ph"
+                required
+                class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 bg-brand-pearl focus:bg-white focus:border-brand-primary focus:ring-1 focus:ring-brand-primary outline-none text-xs font-semibold font-sans" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-neutral-600 mb-1"
+                  data-i18n="conv_form_email">Correo Electrónico</label>
+                <input id="event-email" type="email" placeholder="eventos@empresa.com" data-i18n-placeholder="conv_form_email_ph"
+                  required
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 bg-brand-pearl focus:bg-white focus:border-brand-primary focus:ring-1 focus:ring-brand-primary outline-none text-xs font-semibold font-sans" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-neutral-600 mb-1"
+                  data-i18n="conv_form_wa">WhatsApp</label>
+                <input id="event-whatsapp" type="tel" placeholder="+504 9979-8531" required
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 bg-brand-pearl focus:bg-white focus:border-brand-primary focus:ring-1 focus:ring-brand-primary outline-none text-xs font-semibold font-sans" />
+              </div>
+            </div>
+
+            <button type="submit"
+              class="btn-primary-luxury btn-shimmer w-full py-3 px-4 rounded-xl uppercase font-bold text-xs tracking-wider transition-all flex items-center justify-center gap-2 group cursor-pointer shadow-md">
+              <i data-lucide="send" class="w-3.5 h-3.5"></i>
+              <span data-i18n="conv_form_submit">Solicitar Propuesta MICE</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Bento 2: Plaza Guacamaya & Jardines Exteriores (FOTO FIJA CON GUACAMAYAS) -->
+        <div
+          class="bento-card lg:col-span-6 bg-white p-6 shadow-luxury-subtle flex items-center gap-4 cursor-zoom-in group"
+          data-lightbox-src="assets/fotografias/areas-comunes/jardin guacamaya.webp"
+          data-lightbox-title="Jardín Guacamaya (800 m²) • Entorno Natural &amp; Conservación"
+          data-i18n-lightbox-title="conv_bento2_lightbox">
+          <div class="w-24 h-24 rounded-xl overflow-hidden shrink-0 reveal-image stagger-delay-2 relative">
+            <img src="assets/fotografias/areas-comunes/jardin guacamaya.webp"
+              alt="Sendero natural y Guacamayas Rojas en vuelo Jardín Guacamaya"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-108" loading="lazy"
+              decoding="async" />
+          </div>
+          <div>
+            <span class="text-[10px] font-bold text-brand-primary uppercase tracking-wider block mb-0.5"
+              data-i18n="conv_bento2_tag">Espacios al Aire Libre • Conservación</span>
+            <h4 class="text-base font-bold font-editorial-serif text-neutral-900" data-i18n="conv_bento2_title">Jardín
+              Guacamaya (800 m² • 600 pax)</h4>
+            <p class="text-xs text-[#535559] mt-0.5" data-i18n="conv_bento2_desc">Plaza Guacamaya techada (216 m²),
+              Jardín Frontal (375 m²) y sendero botánico de vuelo libre.</p>
+          </div>
+        </div>
+
+        <!-- Bento 3: Salón Escribanos & Boardroom (FOTO FIJA) -->
+        <div
+          class="bento-card lg:col-span-6 bg-white p-6 shadow-luxury-subtle flex items-center gap-4 cursor-zoom-in group"
+          data-lightbox-src="assets/fotografias/areas-comunes/lobby y entrada (3).webp"
+          data-lightbox-title="Salón Escribanos (126 m²) • Reuniones de Directorio"
+          data-i18n-lightbox-title="conv_bento3_lightbox">
+          <div class="w-24 h-24 rounded-xl overflow-hidden shrink-0 reveal-image stagger-delay-3 relative">
+            <img src="assets/fotografias/areas-comunes/lobby y entrada (3).webp"
+              alt="Salón Escribanos y Boardroom Ejecutivo"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-108" loading="lazy"
+              decoding="async" />
+          </div>
+          <div>
+            <span class="text-[10px] font-bold text-brand-primary uppercase tracking-wider block mb-0.5"
+              data-i18n="conv_bento3_tag">Salón en el Hotel</span>
+            <h4 class="text-base font-bold font-editorial-serif text-neutral-900" data-i18n="conv_bento3_title">Salón
+              Escribanos (126 m² • 100 pax)</h4>
+            <p class="text-xs text-[#535559] mt-0.5" data-i18n="conv_bento3_desc">Ubicado en el hotel para sesiones de
+              directorio, comités diplomáticos y recepciones privadas.</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- =======================================================================
+       8. SECCIÓN EXPERIENCIAS & ENTORNO (Arqueología, Macaw Mountain, Finca Santa Isabel, Luna Jaguar)
+       ======================================================================= -->
+  <section id="experiencias" class="py-24 sm:py-32 bg-white relative overflow-hidden">
+
+    <!-- 1 Solo Orbe Sutil de 460px -->
+    <div class="pointer-events-none absolute inset-0 overflow-hidden z-0">
+      <div class="ambient-glow-orb-single"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+      <!-- Encabezado Editorial -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 reveal-stagger">
+        <div class="max-w-2xl">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="w-6 h-px bg-brand-primary"></span>
+            <span class="text-xs uppercase text-neutral-400 font-semibold tracking-widest font-sans"
+              data-i18n="exp_kicker">
+              Destino Copán Ruinas • Ecosistema Experiencial
+            </span>
+          </div>
+          <h2
+            class="text-3xl sm:text-4xl lg:text-5xl font-bold font-editorial-serif text-neutral-900 tracking-tight leading-[1.15]"
+            data-i18n-html="exp_title_html">
+            Más allá del descanso, <br />
+            <span class="italic font-normal font-serif text-brand-primary">un viaje a través</span> del tiempo
+          </h2>
+          <p class="text-xs sm:text-sm text-[#535559] leading-relaxed font-ui-sans mt-3" data-i18n="exp_subtitle">
+            Explore templos milenarios, santuarios de biodiversidad y haciendas cafeteras con la asistencia exclusiva de
+            nuestro concierge.
+          </p>
+        </div>
+
+        <!-- Controles del Carrusel -->
+        <div class="mt-6 md:mt-0 flex items-center gap-3">
+          <button id="prev-experience-btn"
+            class="w-10 h-10 rounded-full border border-neutral-200 flex items-center justify-center text-neutral-600 hover:bg-brand-primary hover:border-brand-primary hover:text-white transition-all cursor-pointer bg-white shadow-sm"
+            aria-label="Experiencia anterior" data-i18n-aria="exp_prev_aria">
+            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+          </button>
+          <button id="next-experience-btn"
+            class="w-10 h-10 rounded-full border border-neutral-200 flex items-center justify-center text-neutral-600 hover:bg-brand-primary hover:border-brand-primary hover:text-white transition-all cursor-pointer bg-white shadow-sm"
+            aria-label="Experiencia siguiente" data-i18n-aria="exp_next_aria">
+            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Carrusel Horizontal Interactivo -->
+      <div id="experiences-track" class="flex gap-6 overflow-x-auto pb-6 scrollbar-none snap-x snap-mandatory">
+
+        <!-- Tarjeta 1: Parque Arqueológico -->
+        <div class="experience-card reveal-image stagger-delay-1 snap-start shadow-luxury-card"
+          onclick="openConciergeModal('Parque Arqueológico Copán Ruinas')">
+          <img src="https://images.unsplash.com/photo-1518638150340-f706e86654de?auto=format&fit=crop&w=900&q=80"
+            alt="Parque Arqueológico Copán Ruinas Acrópolis y Estelas" class="exp-img" loading="lazy"
+            decoding="async" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent"></div>
+
+          <div
+            class="absolute top-4 left-4 bg-white/95 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-neutral-800 font-ui-sans shadow-sm"
+            data-i18n="exp_c1_tag">
+            A Minutos • Patrimonio UNESCO 1980
+          </div>
+
+          <div class="absolute bottom-5 left-5 right-5 text-white">
+            <h3 class="text-xl sm:text-2xl font-bold font-editorial-serif leading-snug mb-1.5" data-i18n="exp_c1_title">
+              Acrópolis, Escalinata Jeroglífica &amp; Templo Rosalila
+            </h3>
+            <p class="text-xs text-neutral-200 font-ui-sans line-clamp-2 leading-relaxed mb-4" data-i18n="exp_c1_desc">
+              La cumbre del arte escultórico maya (apogeo 400-800 d.C.) y réplica a escala real de Rosalila en el Museo
+              de Escultura.
+            </p>
+            <div
+              class="exp-cta-btn flex items-center justify-between pt-3 border-t border-white/20 text-xs font-semibold text-white font-ui-sans">
+              <span class="text-pink-300 font-bold uppercase tracking-wider text-[11px]"
+                data-i18n="exp_discover">Descubrir más</span>
+              <span class="w-7 h-7 rounded-full bg-brand-primary flex items-center justify-center text-white"><i
+                  data-lucide="arrow-up-right" class="w-4 h-4"></i></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tarjeta 2: Macaw Mountain -->
+        <div class="experience-card reveal-image stagger-delay-2 snap-start shadow-luxury-card"
+          onclick="openConciergeModal('Parque de Aves Macaw Mountain')">
+          <img src="https://images.unsplash.com/photo-1552728089-57bdde30beb3?auto=format&fit=crop&w=900&q=80"
+            alt="Parque de Aves Macaw Mountain Guacamaya Roja" class="exp-img" loading="lazy" decoding="async" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent"></div>
+
+          <div
+            class="absolute top-4 left-4 bg-white/95 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-neutral-800 font-ui-sans shadow-sm"
+            data-i18n="exp_c2_tag">
+            A 10 Minutos • Santuario de Conservación
+          </div>
+
+          <div class="absolute bottom-5 left-5 right-5 text-white">
+            <h3 class="text-xl sm:text-2xl font-bold font-editorial-serif leading-snug mb-1.5" data-i18n="exp_c2_title">
+              Macaw Mountain &amp; Vuelo Libre de Guacamayas
+            </h3>
+            <p class="text-xs text-neutral-200 font-ui-sans line-clamp-2 leading-relaxed mb-4" data-i18n="exp_c2_desc">
+              Santuario de 8 manzanas con más de 300 aves y +130 guacamayas rojas (Ara macao) reintroducidas al valle de
+              Copán.
+            </p>
+            <div
+              class="exp-cta-btn flex items-center justify-between pt-3 border-t border-white/20 text-xs font-semibold text-white font-ui-sans">
+              <span class="text-pink-300 font-bold uppercase tracking-wider text-[11px]"
+                data-i18n="exp_discover">Descubrir más</span>
+              <span class="w-7 h-7 rounded-full bg-brand-primary flex items-center justify-center text-white"><i
+                  data-lucide="arrow-up-right" class="w-4 h-4"></i></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tarjeta 3: Tour de Café Finca Santa Isabel -->
+        <div class="experience-card reveal-image stagger-delay-3 snap-start shadow-luxury-card"
+          onclick="openConciergeModal('Tour de Café Finca Santa Isabel')">
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80"
+            alt="Tour de Café Finca Santa Isabel Welchez" class="exp-img" loading="lazy" decoding="async" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent"></div>
+
+          <div
+            class="absolute top-4 left-4 bg-white/95 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-neutral-800 font-ui-sans shadow-sm"
+            data-i18n="exp_c3_tag">
+            San Jerónimo • Café Welchez Desde 1950
+          </div>
+
+          <div class="absolute bottom-5 left-5 right-5 text-white">
+            <h3 class="text-xl sm:text-2xl font-bold font-editorial-serif leading-snug mb-1.5" data-i18n="exp_c3_title">
+              Finca Santa Isabel: Del Grano a la Taza
+            </h3>
+            <p class="text-xs text-neutral-200 font-ui-sans line-clamp-2 leading-relaxed mb-4" data-i18n="exp_c3_desc">
+              Café de sombra a 1,000-1,300 msnm, senderismo guiado, planta de tostado, cata profesional y comida en Las
+              Cascadas.
+            </p>
+            <div
+              class="exp-cta-btn flex items-center justify-between pt-3 border-t border-white/20 text-xs font-semibold text-white font-ui-sans">
+              <span class="text-pink-300 font-bold uppercase tracking-wider text-[11px]"
+                data-i18n="exp_discover">Descubrir más</span>
+              <span class="w-7 h-7 rounded-full bg-brand-primary flex items-center justify-center text-white"><i
+                  data-lucide="arrow-up-right" class="w-4 h-4"></i></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tarjeta 4: Aguas Termales Luna Jaguar -->
+        <div class="experience-card reveal-image stagger-delay-4 snap-start shadow-luxury-card"
+          onclick="openConciergeModal('Aguas Termales Luna Jaguar')">
+          <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=900&q=80"
+            alt="Aguas Termales Luna Jaguar Spa Natural Copán" class="exp-img" loading="lazy" decoding="async" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent"></div>
+
+          <div
+            class="absolute top-4 left-4 bg-white/95 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-neutral-800 font-ui-sans shadow-sm"
+            data-i18n="exp_c4_tag">
+            Agua Caliente • 13 Estaciones Mayas
+          </div>
+
+          <div class="absolute bottom-5 left-5 right-5 text-white">
+            <h3 class="text-xl sm:text-2xl font-bold font-editorial-serif leading-snug mb-1.5" data-i18n="exp_c4_title">
+              Luna Jaguar Spa: Relajación Ancestral
+            </h3>
+            <p class="text-xs text-neutral-200 font-ui-sans line-clamp-2 leading-relaxed mb-4" data-i18n="exp_c4_desc">
+              Aguas termales volcánicas en la selva con 13 estaciones terapéuticas basadas en la cosmología maya y baños
+              de barro mineral.
+            </p>
+            <div
+              class="exp-cta-btn flex items-center justify-between pt-3 border-t border-white/20 text-xs font-semibold text-white font-ui-sans">
+              <span class="text-pink-300 font-bold uppercase tracking-wider text-[11px]"
+                data-i18n="exp_discover">Descubrir más</span>
+              <span class="w-7 h-7 rounded-full bg-brand-primary flex items-center justify-center text-white"><i
+                  data-lucide="arrow-up-right" class="w-4 h-4"></i></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tarjeta 5: Los Sapos & Las Sepulturas -->
+        <div class="experience-card reveal-image stagger-delay-5 snap-start shadow-luxury-card"
+          onclick="openConciergeModal('Senderismo en Los Sapos & Las Sepulturas')">
+          <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80"
+            alt="Senderismo Los Sapos y Las Sepulturas Copán" class="exp-img" loading="lazy" decoding="async" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent"></div>
+
+          <div
+            class="absolute top-4 left-4 bg-white/95 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-neutral-800 font-ui-sans shadow-sm"
+            data-i18n="exp_c5_tag">
+            Arqueología &amp; Paisaje
+          </div>
+
+          <div class="absolute bottom-5 left-5 right-5 text-white">
+            <h3 class="text-xl sm:text-2xl font-bold font-editorial-serif leading-snug mb-1.5" data-i18n="exp_c5_title">
+              Los Sapos &amp; Senderismo en el Valle
+            </h3>
+            <p class="text-xs text-neutral-200 font-ui-sans line-clamp-2 leading-relaxed mb-4" data-i18n="exp_c5_desc">
+              Esculturas zoomorfas milenarias talladas en roca con vistas panorámicas privilegiadas al valle histórico
+              de Copán.
+            </p>
+            <div
+              class="exp-cta-btn flex items-center justify-between pt-3 border-t border-white/20 text-xs font-semibold text-white font-ui-sans">
+              <span class="text-pink-300 font-bold uppercase tracking-wider text-[11px]"
+                data-i18n="exp_discover">Descubrir más</span>
+              <span class="w-7 h-7 rounded-full bg-brand-primary flex items-center justify-center text-white"><i
+                  data-lucide="arrow-up-right" class="w-4 h-4"></i></span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Barra de Progreso del Carrusel -->
+      <div class="max-w-xs mx-auto mt-4 mb-10">
+        <div class="carousel-progress-track">
+          <div id="experiences-progress-thumb" class="carousel-progress-thumb" style="width: 25%;"></div>
+        </div>
+      </div>
+
+      <!-- CTA de Concierge Oficial -->
+      <div
+        class="bg-brand-pearl rounded-2xl p-6 sm:p-8 border border-neutral-200/80 shadow-luxury-subtle flex flex-col md:flex-row items-center justify-between gap-6 font-ui-sans">
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 rounded-xl bg-pink-50 flex items-center justify-center text-brand-primary shrink-0">
+            <i data-lucide="compass" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h4 class="text-base font-bold text-neutral-900" data-i18n="exp_cta_title">¿Desea coordinar traslados
+              ejecutivos o excursiones de incentivo?</h4>
+            <p class="text-xs text-[#535559] mt-0.5" data-i18n="exp_cta_desc">Nuestro equipo de concierge le asiste con
+              logística desde el Aeropuerto de San Pedro Sula (SAP) y guías certificados.</p>
+          </div>
+        </div>
+        <button onclick="openConciergeModal('Itinerario de Incentivos')"
+          class="btn-primary-luxury btn-shimmer px-5 py-3 rounded-lg text-xs font-bold uppercase tracking-wider whitespace-nowrap flex items-center gap-2 cursor-pointer shadow-sm">
+          <i data-lucide="message-square" class="w-4 h-4"></i>
+          <span data-i18n="exp_cta_btn">Consultar con Concierge (+504 9979-8531)</span>
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- =======================================================================
+       9. SECCIÓN OPINIONES
+       ======================================================================= -->
+  <section id="testimonios" class="py-24 sm:py-32 bg-white relative overflow-hidden">
+
+    <!-- 1 Solo Orbe Sutil de 460px -->
+    <div class="pointer-events-none absolute inset-0 overflow-hidden z-0">
+      <div class="ambient-glow-orb-single"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 reveal-stagger">
+        <div>
+          <div class="flex items-center gap-2 mb-2">
+            <span class="w-6 h-px bg-brand-primary"></span>
+            <span class="kicker-tag" data-i18n="test_kicker">Excelencia Comprobada</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-editorial-serif text-neutral-900 tracking-tight"
+            data-i18n="test_title">
+            Opiniones de Nuestros Huéspedes
+          </h2>
+        </div>
+
+        <div class="mt-5 md:mt-0 flex items-center gap-3 font-ui-sans">
+          <div
+            class="flex items-center gap-3 bg-white/90 backdrop-blur-md px-4 py-2 rounded-xl border border-neutral-200/70 shadow-sm">
+            <div class="flex items-center text-brand-primary">
+              <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+              <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+              <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+              <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+              <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+            </div>
+            <div class="text-xs">
+              <span class="font-bold text-neutral-900">4.8 / 5.0</span>
+              <span class="text-neutral-500 text-[10px] block" data-i18n="test_reviews_count">Google &amp; TripAdvisor
+                (+1,400 reseñas)</span>
+            </div>
+          </div>
+
+          <div class="flex gap-1.5">
+            <button id="prev-testimonial-btn"
+              class="w-9 h-9 rounded-lg border border-neutral-200 flex items-center justify-center text-neutral-600 hover:bg-neutral-50 hover:border-neutral-300 transition-colors cursor-pointer bg-white"
+              aria-label="Anterior" data-i18n-aria="test_prev_aria">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            </button>
+            <button id="next-testimonial-btn"
+              class="w-9 h-9 rounded-lg border border-neutral-200 flex items-center justify-center text-neutral-600 hover:bg-neutral-50 hover:border-neutral-300 transition-colors cursor-pointer bg-white"
+              aria-label="Siguiente" data-i18n-aria="test_next_aria">
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonials Horizontal Track -->
+      <div id="testimonials-track" class="flex gap-6 overflow-x-auto pb-6 scrollbar-none snap-x snap-mandatory">
+
+        <div
+          class="tilt-card min-w-[320px] sm:min-w-[370px] max-w-[370px] bg-white rounded-2xl p-7 border border-neutral-100 shadow-luxury-card flex flex-col justify-between snap-start">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex text-brand-primary">
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+              </div>
+              <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full font-ui-sans"
+                data-i18n="test_1_badge">Google Verificado</span>
+            </div>
+            <p class="font-serif italic text-sm text-neutral-800 leading-relaxed mb-6" data-i18n="test_1_quote">
+              "Una joya colonial sin igual en Centroamérica. Los jardines llenos de flores, la serenidad nocturna y el
+              café Welchez por la mañana hacen que uno quiera prolongar la estancia."
+            </p>
+          </div>
+          <div class="pt-4 border-t border-neutral-100">
+            <h4 class="text-base font-bold font-editorial-serif text-neutral-900">Rodrigo Gómez</h4>
+            <span class="text-xs text-neutral-500 font-ui-sans block" data-i18n="test_1_meta">Madrid, España • Estancia
+              en Gran Suite Presidencial</span>
+          </div>
+        </div>
+
+        <div
+          class="tilt-card min-w-[320px] sm:min-w-[370px] max-w-[370px] bg-white rounded-2xl p-7 border border-neutral-100 shadow-luxury-card flex flex-col justify-between snap-start">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex text-brand-primary">
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+              </div>
+              <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full font-ui-sans"
+                data-i18n="test_2_badge">TripAdvisor Traveler's Choice</span>
+            </div>
+            <p class="font-serif italic text-sm text-neutral-800 leading-relaxed mb-6" data-i18n="test_2_quote">
+              "La cena en el Restaurante Glifos con la tradicional cazuela de cerdo y los cortes finos fue la
+              experiencia gastronómica más refinada de todo nuestro recorrido por la Ruta Maya."
+            </p>
+          </div>
+          <div class="pt-4 border-t border-neutral-100">
+            <h4 class="text-base font-bold font-editorial-serif text-neutral-900">Mariana &amp; Lucas</h4>
+            <span class="text-xs text-neutral-500 font-ui-sans block" data-i18n="test_2_meta">Buenos Aires, Argentina •
+              Suite Luna de Miel</span>
+          </div>
+        </div>
+
+        <div
+          class="tilt-card min-w-[320px] sm:min-w-[370px] max-w-[370px] bg-white rounded-2xl p-7 border border-neutral-100 shadow-luxury-card flex flex-col justify-between snap-start">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex text-brand-primary">
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+              </div>
+              <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full font-ui-sans"
+                data-i18n="test_3_badge">Google Verificado</span>
+            </div>
+            <p class="font-serif italic text-sm text-neutral-800 leading-relaxed mb-6" data-i18n="test_3_quote">
+              "Organizamos nuestro congreso médico regional en el Centro de Convenciones. Los salones con paneles
+              insonorizados, la acústica y el catering de cinco estrellas fueron intachables."
+            </p>
+          </div>
+          <div class="pt-4 border-t border-neutral-100">
+            <h4 class="text-base font-bold font-editorial-serif text-neutral-900">Dra. Andrea Morales</h4>
+            <span class="text-xs text-neutral-500 font-ui-sans block" data-i18n="test_3_meta">Tegucigalpa, Honduras •
+              Congreso MICE Regional</span>
+          </div>
+        </div>
+
+        <div
+          class="tilt-card min-w-[320px] sm:min-w-[370px] max-w-[370px] bg-white rounded-2xl p-7 border border-neutral-100 shadow-luxury-card flex flex-col justify-between snap-start">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex text-brand-primary">
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+              </div>
+              <span
+                class="text-[10px] font-bold text-neutral-700 bg-neutral-100 px-2.5 py-0.5 rounded-full font-ui-sans"
+                data-i18n="test_4_badge">Booking.com 9.5/10</span>
+            </div>
+            <p class="font-serif italic text-sm text-neutral-800 leading-relaxed mb-6" data-i18n="test_4_quote">
+              "Ubicación inmejorable frente al parque central. Las habitaciones coloniales tienen un encanto histórico
+              único, el sauna es reconfortante y la piscina es sumamente relajante."
+            </p>
+          </div>
+          <div class="pt-4 border-t border-neutral-100">
+            <h4 class="text-base font-bold font-editorial-serif text-neutral-900">Eric &amp; Sarah Wright</h4>
+            <span class="text-xs text-neutral-500 font-ui-sans block" data-i18n="test_4_meta">Londres, Reino Unido •
+              Viajeros Frecuentes</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- =======================================================================
+       10. FOOTER CON ICONOS SVG VERIFICADOS Y 54 ESTANCIAS
+       ======================================================================= -->
+  <footer
+    class="bg-brand-secondary-dark text-white pt-20 pb-12 relative overflow-hidden border-t border-neutral-800 font-ui-sans">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 pb-14 border-b border-neutral-800">
+
+        <div class="lg:col-span-4 space-y-5">
+          <img src="assets/logos/logo horizontal.png" alt="Hotel Marina Copán"
+            class="h-10 sm:h-12 w-auto brightness-0 invert object-contain" loading="lazy" decoding="async" />
+          <p class="text-xs text-neutral-400 leading-relaxed max-w-sm" data-i18n="footer_desc">
+            Fundado en 1948 por Don Raúl Welchez y Doña Marinita Villamil. 54 estancias coloniales, Restaurante Glifos,
+            Welchez Cafe, Centro de Convenciones de 1,219 m² y Finca Santa Isabel.
+          </p>
+
+          <!-- Botones de Redes Sociales con Iconos Renderizados e Iluminación #A81C53 al Hover -->
+          <div class="flex items-center gap-3 pt-1">
+            <!-- Facebook -->
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer"
+              class="footer-social-btn group cursor-pointer" aria-label="Facebook">
+              <svg class="w-4 h-4 fill-current transition-transform group-hover:scale-110" viewBox="0 0 24 24">
+                <path
+                  d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+              </svg>
+            </a>
+
+            <!-- Instagram -->
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"
+              class="footer-social-btn group cursor-pointer" aria-label="Instagram">
+              <svg class="w-4 h-4 fill-current transition-transform group-hover:scale-110" viewBox="0 0 24 24">
+                <path
+                  d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+              </svg>
+            </a>
+
+            <!-- TripAdvisor / Compass -->
+            <a href="https://tripadvisor.com" target="_blank" rel="noopener noreferrer"
+              class="footer-social-btn group cursor-pointer" aria-label="TripAdvisor">
+              <svg class="w-4 h-4 fill-current transition-transform group-hover:scale-110" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2" />
+                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" fill="currentColor" />
+              </svg>
+            </a>
+
+            <!-- Email -->
+            <a href="mailto:ventas@hotelmarinacopan.com" class="footer-social-btn group cursor-pointer"
+              aria-label="Correo Electrónico">
+              <svg class="w-4 h-4 fill-none stroke-current stroke-2 transition-transform group-hover:scale-110"
+                viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-2 space-y-3.5">
+          <h4 class="text-xs font-bold uppercase tracking-widest text-brand-primary" data-i18n="footer_nav_title">
+            Navegación</h4>
+          <ul class="space-y-2 text-xs text-neutral-400 font-medium">
+            <li><a href="#historia" class="footer-nav-link hover:text-white" data-i18n="footer_nav_1">Historia
+                (1948)</a></li>
+            <li><a href="#habitaciones" class="footer-nav-link hover:text-white" data-i18n="footer_nav_2">Habitaciones
+                (54)</a></li>
+            <li><a href="#gastronomia" class="footer-nav-link hover:text-white" data-i18n="footer_nav_3">Restaurante
+                Glifos</a></li>
+            <li><a href="#gastronomia" class="footer-nav-link hover:text-white" data-i18n="footer_nav_4">Welchez
+                Cafe</a></li>
+            <li><a href="#convenciones" class="footer-nav-link hover:text-white" data-i18n="footer_nav_5">Centro de
+                Convenciones</a></li>
+            <li><a href="#experiencias" class="footer-nav-link hover:text-white"
+                data-i18n="footer_nav_6">Experiencias</a></li>
+            <li><a href="#testimonios" class="footer-nav-link hover:text-white" data-i18n="footer_nav_7">Opiniones
+                Verificadas</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-3 space-y-3.5">
+          <h4 class="text-xs font-bold uppercase tracking-widest text-brand-primary" data-i18n="footer_contact_title">
+            Contacto Oficial</h4>
+          <ul class="space-y-2.5 text-xs text-neutral-400">
+            <li class="flex items-start gap-2">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-brand-primary shrink-0 mt-0.5"></i>
+              <span data-i18n="footer_address">Frente al Parque Central, Copán Ruinas, Honduras.</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <i data-lucide="phone" class="w-3.5 h-3.5 text-brand-primary shrink-0"></i>
+              <span>+504 9979-8531</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <i data-lucide="message-circle" class="w-3.5 h-3.5 text-emerald-400 shrink-0"></i>
+              <span>WhatsApp: +504 9979-8531</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <i data-lucide="mail" class="w-3.5 h-3.5 text-brand-primary shrink-0"></i>
+              <span>ventas@hotelmarinacopan.com</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <i data-lucide="clock" class="w-3.5 h-3.5 text-brand-primary shrink-0"></i>
+              <span data-i18n="footer_hours">Recepción 24 Horas • Desayuno Incluido</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-3 space-y-3.5">
+          <h4 class="text-xs font-bold uppercase tracking-widest text-brand-primary" data-i18n="footer_club_title">Club
+            Exclusivo</h4>
+          <p class="text-xs text-neutral-400 leading-relaxed" data-i18n="footer_club_desc">
+            Reciba privilegios de reserva directa, catas de café de origen Welchez y beneficios de temporada.
+          </p>
+          <form
+            onsubmit="event.preventDefault(); showToast(window.HMC_I18N ? window.HMC_I18N.t('toast_newsletter') : '¡Suscripción confirmada al Club Marina Copán!', 'success');"
+            class="space-y-2">
+            <div class="flex">
+              <input type="email" required placeholder="ejecutivo@empresa.com" data-i18n-placeholder="footer_club_ph"
+                class="w-full px-3.5 py-2.5 rounded-l-xl bg-white/10 border border-white/15 text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-brand-primary font-sans" />
+              <button type="submit"
+                class="btn-shimmer px-4 bg-brand-primary hover:bg-brand-primary-dark rounded-r-xl text-white text-xs font-bold transition-colors flex items-center justify-center cursor-pointer">
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+            <span class="block text-[10px] text-neutral-500" data-i18n="footer_club_note">Privacidad garantizada. Sin
+              comunicaciones invasivas.</span>
+          </form>
+        </div>
+
+      </div>
+
+      <div
+        class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500 font-medium font-ui-sans">
+        <div data-i18n="footer_copyright">
+          &copy; 2026 Hotel Marina Copán. Todos los derechos reservados.
+        </div>
+        <div class="flex items-center gap-6">
+          <button type="button" onclick="openLegalModal('terminos')"
+            class="hover:text-neutral-300 transition-colors cursor-pointer" data-i18n="footer_legal_terms">Términos del
+            Servicio</button>
+          <button type="button" onclick="openLegalModal('privacidad')"
+            class="hover:text-neutral-300 transition-colors cursor-pointer"
+            data-i18n="footer_legal_privacy">Privacidad</button>
+          <button type="button" onclick="openLegalModal('sostenibilidad')"
+            class="hover:text-neutral-300 transition-colors cursor-pointer"
+            data-i18n="footer_legal_sustainability">Sostenibilidad MICE</button>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+
+  <!-- =======================================================================
+       MODAL BACKDROP & CONTAINER
+       ======================================================================= -->
+  <div id="modal-backdrop"
+    class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div id="room-detail-modal" class="app-modal hidden max-w-3xl w-full"></div>
+    <div id="legal-modal" class="app-modal hidden max-w-2xl w-full"></div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- JavaScript Scripts -->
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+    });
+  </script>
+</body>
+
+</html>
