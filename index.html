@@ -60,21 +60,21 @@
   <!-- =======================================================================
        1. NAVBAR MINIMALISTA & ELEGANTE (LOGO IMPONENTE)
        ======================================================================= -->
-  <header id="main-nav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-5 bg-transparent">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-3 items-center">
+  <header id="main-nav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-3.5 sm:py-5 bg-transparent">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between gap-2 md:grid md:grid-cols-3">
 
         <!-- Izquierda: Menú Hamburguesa -->
-        <div class="flex items-center justify-start">
+        <div class="flex items-center justify-start shrink-0">
           <button id="menu-trigger-btn"
-            class="group flex items-center gap-2.5 py-2 px-1 focus:outline-none cursor-pointer" aria-label="Abrir Menú"
+            class="group flex items-center gap-2 py-2 px-1 focus:outline-none cursor-pointer" aria-label="Abrir Menú"
             data-i18n-aria="nav_menu_aria">
             <div id="menu-trigger-icon"
               class="text-white group-hover:text-brand-primary transition-colors flex items-center">
               <i data-lucide="menu" class="w-5 h-5"></i>
             </div>
             <span id="menu-trigger-text"
-              class="text-xs font-bold uppercase tracking-widest text-white group-hover:text-brand-primary transition-colors font-sans"
+              class="hidden sm:inline text-xs font-bold uppercase tracking-widest text-white group-hover:text-brand-primary transition-colors font-sans"
               data-i18n="nav_menu">
               Menú
             </span>
@@ -82,19 +82,19 @@
         </div>
 
         <!-- Centro: Logo Marina Copán Centrado (Presencia Imponente) -->
-        <div class="flex items-center justify-center">
+        <div class="flex items-center justify-center min-w-0">
           <a href="#" class="flex items-center group focus:outline-none py-1">
             <img id="nav-logo-light" src="assets/logos/logo horizontal.png" alt="Hotel Marina Copán"
-              class="h-10 sm:h-12 md:h-14 w-auto object-contain brightness-0 invert transition-transform duration-300 group-hover:scale-105"
+              class="h-8 sm:h-12 md:h-14 w-auto max-w-[135px] sm:max-w-none object-contain brightness-0 invert transition-transform duration-300 group-hover:scale-105"
               loading="lazy" decoding="async" />
             <img id="nav-logo-dark" src="assets/logos/logo horizontal.png" alt="Hotel Marina Copán"
-              class="h-10 sm:h-12 md:h-14 w-auto object-contain hidden transition-transform duration-300 group-hover:scale-105"
+              class="h-8 sm:h-12 md:h-14 w-auto max-w-[135px] sm:max-w-none object-contain hidden transition-transform duration-300 group-hover:scale-105"
               loading="lazy" decoding="async" />
           </a>
         </div>
 
         <!-- Derecha: Idioma + Reservar -->
-        <div class="flex items-center justify-end gap-2 sm:gap-3.5">
+        <div class="flex items-center justify-end gap-1.5 sm:gap-3.5 shrink-0">
 
           <!-- Switch Idioma Moderno -->
           <div id="lang-toggle-container" class="lang-switch-modern font-sans" data-active-lang="es" role="group"
@@ -109,7 +109,7 @@
           <!-- Botón Reservar -->
           <a href="/reservar"
             onclick="if(window.location.protocol==='file:'){window.location.href='reservar.html';return false;}"
-            class="btn-primary-luxury btn-shimmer px-3.5 sm:px-6 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider shadow-md flex items-center gap-2 group">
+            class="btn-primary-luxury btn-shimmer px-2.5 sm:px-6 py-2 sm:py-2.5 rounded-lg text-[10px] sm:text-xs font-bold uppercase tracking-wider shadow-md flex items-center gap-1.5 sm:gap-2 group whitespace-nowrap">
             <i data-lucide="calendar" class="w-3.5 h-3.5 hidden sm:inline"></i>
             <span data-i18n="nav_book">Reservar</span>
           </a>
@@ -147,7 +147,7 @@
        2. MODAL MENÚ FULLSCREEN (100vh) - NAVEGACIÓN Y DATOS OFICIALES (54 ESTANCIAS)
        ======================================================================= -->
   <div id="fullscreen-menu-overlay"
-    class="fixed inset-0 z-[100] hidden items-center justify-center p-6 md:p-12 overflow-y-auto fullscreen-menu-overlay vignette-effect">
+    class="fixed inset-0 z-[100] hidden items-start sm:items-center justify-center pt-20 pb-10 px-5 sm:p-12 overflow-y-auto fullscreen-menu-overlay vignette-effect">
 
     <div class="absolute inset-0 -z-10 overflow-hidden">
       <img src="assets/fotografias/areas-comunes/pasillos, jardines y techos (1).webp"
@@ -265,7 +265,7 @@
   <!-- =======================================================================
        3. HERO SECTION (Video Optimizado, Clima en Tiempo Real & Popovers Z-[999])
        ======================================================================= -->
-  <section class="relative min-h-screen flex items-center justify-center pt-28 pb-36">
+  <section class="relative min-h-[92svh] sm:min-h-screen flex items-center justify-center pt-24 pb-16 sm:pt-28 sm:pb-24">
 
     <!-- Native Local Video Background con Poster WebP -->
     <div class="absolute inset-0 w-full h-full overflow-hidden z-0 pointer-events-none">
@@ -288,7 +288,7 @@
       </div>
 
       <h1
-        class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold font-editorial-serif tracking-tight leading-[1.08] mb-6 text-white hero-text-shadow"
+        class="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold font-editorial-serif tracking-tight leading-[1.1] mb-5 sm:mb-6 text-white hero-text-shadow"
         data-i18n-html="hero_title_html">
         La Esencia del Mundo Maya y la <br class="hidden sm:inline" />
         <span class="italic font-normal font-serif text-white">elegancia colonial</span>
@@ -357,27 +357,26 @@
           </p>
 
           <!-- Métricas Verificadas: 54 ESTANCIAS -->
-          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-neutral-100 font-ui-sans">
+          <div class="grid grid-cols-3 gap-2.5 sm:gap-4 pt-6 border-t border-neutral-100 font-ui-sans">
             <div
-              class="group p-3 rounded-xl bg-white/70 backdrop-blur-sm border border-neutral-100 hover:bg-white transition-all duration-300 shadow-sm">
+              class="group p-2.5 sm:p-3 rounded-xl bg-white/70 backdrop-blur-sm border border-neutral-100 hover:bg-white transition-all duration-300 shadow-sm text-center sm:text-left">
               <span
-                class="block text-3xl font-extrabold text-brand-primary group-hover:scale-105 transition-transform">1948</span>
-              <span class="text-[11px] uppercase tracking-wider text-neutral-500 font-semibold block mt-0.5"
+                class="block text-xl sm:text-3xl font-extrabold text-brand-primary group-hover:scale-105 transition-transform">1948</span>
+              <span class="text-[10px] sm:text-[11px] uppercase tracking-wider text-neutral-500 font-semibold block mt-0.5"
                 data-i18n="hist_stat1_label">Fundación</span>
             </div>
             <div
-              class="group p-3 rounded-xl bg-white/70 backdrop-blur-sm border border-neutral-100 hover:bg-white transition-all duration-300 shadow-sm">
+              class="group p-2.5 sm:p-3 rounded-xl bg-white/70 backdrop-blur-sm border border-neutral-100 hover:bg-white transition-all duration-300 shadow-sm text-center sm:text-left">
               <span
-                class="block text-3xl font-extrabold text-brand-primary group-hover:scale-105 transition-transform">54</span>
-              <span class="text-[11px] uppercase tracking-wider text-neutral-500 font-semibold block mt-0.5"
+                class="block text-xl sm:text-3xl font-extrabold text-brand-primary group-hover:scale-105 transition-transform">54</span>
+              <span class="text-[10px] sm:text-[11px] uppercase tracking-wider text-neutral-500 font-semibold block mt-0.5"
                 data-i18n="hist_stat2_label">Estancias</span>
             </div>
             <div
-              class="group p-3 rounded-xl bg-white/70 backdrop-blur-sm border border-neutral-100 hover:bg-white transition-all duration-300 shadow-sm">
+              class="group p-2.5 sm:p-3 rounded-xl bg-white/70 backdrop-blur-sm border border-neutral-100 hover:bg-white transition-all duration-300 shadow-sm text-center sm:text-left">
               <span
-                class="block text-3xl font-extrabold text-brand-primary group-hover:scale-105 transition-transform">1,219
-                m²</span>
-              <span class="text-[11px] uppercase tracking-wider text-neutral-500 font-semibold block mt-0.5"
+                class="block text-xl sm:text-3xl font-extrabold text-brand-primary group-hover:scale-105 transition-transform whitespace-nowrap">1,219 m²</span>
+              <span class="text-[10px] sm:text-[11px] uppercase tracking-wider text-neutral-500 font-semibold block mt-0.5"
                 data-i18n="hist_stat3_label">Convenciones</span>
             </div>
           </div>
@@ -509,7 +508,7 @@
 
             <!-- Silueta 3: Óculo Circular Flotante (Jardines Botánicos) -->
             <div
-              class="mosaic-img-card crossfade-frame reveal-image stagger-delay-4 arch-oculo-frame w-28 h-28 sm:w-36 sm:h-36 absolute -bottom-4 left-7/12 -translate-x-1/2 z-20"
+              class="mosaic-img-card crossfade-frame reveal-image stagger-delay-4 arch-oculo-frame w-24 h-24 sm:w-36 sm:h-36 absolute -bottom-3 left-1/2 -translate-x-1/2 z-20"
               data-crossfade-delay="2700"
               data-lightbox-src="assets/fotografias/areas-comunes/pasillos, jardines y techos (10).webp"
               data-lightbox-title="Jardines Botánicos &amp; Patios Interiores"
@@ -534,11 +533,11 @@
           </div>
 
           <!-- Badge Distintivo de Historia -->
-          <div class="mt-8 flex justify-center">
+          <div class="mt-8 flex justify-center px-2">
             <div
-              class="bg-white/95 backdrop-blur-md px-5 py-2.5 rounded-full shadow-luxury-subtle border border-neutral-200/80 flex items-center gap-2.5 whitespace-nowrap">
-              <i data-lucide="award" class="w-4 h-4 text-brand-primary"></i>
-              <span class="text-[11px] font-bold uppercase tracking-wider text-neutral-800 font-sans"
+              class="bg-white/95 backdrop-blur-md px-4 sm:px-5 py-2 sm:py-2.5 rounded-full shadow-luxury-subtle border border-neutral-200/80 flex items-center justify-center gap-2 text-center max-w-full">
+              <i data-lucide="award" class="w-4 h-4 text-brand-primary shrink-0"></i>
+              <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-neutral-800 font-sans leading-tight"
                 data-i18n="hist_badge">Primer Hotel Oficial de Copán Ruinas • Fundado en 1948</span>
             </div>
           </div>
@@ -809,13 +808,13 @@
 
         <!-- Bento 1: Salones Principales (Café, Cacao y Tabaco) -->
         <div
-          class="bento-card lg:col-span-7 bg-white p-6 sm:p-8 flex flex-col justify-between min-h-[340px] shadow-luxury-subtle">
+          class="bento-card lg:col-span-7 bg-white p-5 sm:p-8 flex flex-col justify-between min-h-[300px] sm:min-h-[340px] shadow-luxury-subtle">
           <div class="relative z-10">
-            <div class="flex items-center justify-between mb-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
               <span
-                class="text-xs font-bold text-brand-primary bg-pink-50 px-3 py-1 rounded-full uppercase tracking-wider"
+                class="text-[10px] sm:text-xs font-bold text-brand-primary bg-pink-50 px-3 py-1 rounded-full uppercase tracking-wider"
                 data-i18n="conv_bento1_tag">Salones Café, Cacao &amp; Tabaco (820 m²)</span>
-              <span class="text-sm font-extrabold text-neutral-900 flex items-center gap-1"><i data-lucide="users"
+              <span class="text-xs sm:text-sm font-extrabold text-neutral-900 flex items-center gap-1"><i data-lucide="users"
                   class="w-4 h-4 text-brand-primary"></i> <span data-i18n="conv_bento1_cap">800 Asistentes</span></span>
             </div>
             <h3 class="text-2xl font-bold font-editorial-serif text-neutral-900 mb-2" data-i18n="conv_bento1_title">
@@ -903,7 +902,7 @@
               </div>
             </div>
 
-            <div class="grid grid-cols-2 gap-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label class="block text-[11px] font-bold uppercase tracking-wider text-neutral-600 mb-1"
                   data-i18n="conv_form_pax">Nº Asistentes</label>
@@ -927,7 +926,7 @@
                 class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 bg-brand-pearl focus:bg-white focus:border-brand-primary focus:ring-1 focus:ring-brand-primary outline-none text-xs font-semibold font-sans" />
             </div>
 
-            <div class="grid grid-cols-2 gap-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label class="block text-[11px] font-bold uppercase tracking-wider text-neutral-600 mb-1"
                   data-i18n="conv_form_email">Correo Electrónico</label>
@@ -1303,7 +1302,7 @@
       <div id="testimonials-track" class="flex gap-6 overflow-x-auto pb-6 scrollbar-none snap-x snap-mandatory">
 
         <div
-          class="tilt-card min-w-[320px] sm:min-w-[370px] max-w-[370px] bg-white rounded-2xl p-7 border border-neutral-100 shadow-luxury-card flex flex-col justify-between snap-start">
+          class="tilt-card min-w-[84vw] sm:min-w-[360px] max-w-[370px] bg-white rounded-2xl p-6 sm:p-7 border border-neutral-100 shadow-luxury-card flex flex-col justify-between snap-start">
           <div>
             <div class="flex items-center justify-between mb-4">
               <div class="flex text-brand-primary">
@@ -1329,7 +1328,7 @@
         </div>
 
         <div
-          class="tilt-card min-w-[320px] sm:min-w-[370px] max-w-[370px] bg-white rounded-2xl p-7 border border-neutral-100 shadow-luxury-card flex flex-col justify-between snap-start">
+          class="tilt-card min-w-[84vw] sm:min-w-[360px] max-w-[370px] bg-white rounded-2xl p-6 sm:p-7 border border-neutral-100 shadow-luxury-card flex flex-col justify-between snap-start">
           <div>
             <div class="flex items-center justify-between mb-4">
               <div class="flex text-brand-primary">
@@ -1355,7 +1354,7 @@
         </div>
 
         <div
-          class="tilt-card min-w-[320px] sm:min-w-[370px] max-w-[370px] bg-white rounded-2xl p-7 border border-neutral-100 shadow-luxury-card flex flex-col justify-between snap-start">
+          class="tilt-card min-w-[84vw] sm:min-w-[360px] max-w-[370px] bg-white rounded-2xl p-6 sm:p-7 border border-neutral-100 shadow-luxury-card flex flex-col justify-between snap-start">
           <div>
             <div class="flex items-center justify-between mb-4">
               <div class="flex text-brand-primary">
@@ -1381,7 +1380,7 @@
         </div>
 
         <div
-          class="tilt-card min-w-[320px] sm:min-w-[370px] max-w-[370px] bg-white rounded-2xl p-7 border border-neutral-100 shadow-luxury-card flex flex-col justify-between snap-start">
+          class="tilt-card min-w-[84vw] sm:min-w-[360px] max-w-[370px] bg-white rounded-2xl p-6 sm:p-7 border border-neutral-100 shadow-luxury-card flex flex-col justify-between snap-start">
           <div>
             <div class="flex items-center justify-between mb-4">
               <div class="flex text-brand-primary">

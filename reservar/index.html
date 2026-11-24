@@ -78,31 +78,31 @@
   <!-- =======================================================================
        1. NAVBAR PRINCIPAL HOTEL MARINA COPÁN (Color Acento & Alto Contraste)
        ======================================================================= -->
-  <header id="main-nav" data-nav-theme="accent" class="nav-accent fixed top-0 left-0 right-0 z-50 py-3.5 bg-[#A81C53] text-white shadow-lg border-b border-[#871440]/60 transition-all duration-300">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-3 items-center">
+  <header id="main-nav" data-nav-theme="accent" class="nav-accent fixed top-0 left-0 right-0 z-50 py-3 sm:py-3.5 bg-[#A81C53] text-white shadow-lg border-b border-[#871440]/60 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between gap-2 md:grid md:grid-cols-3">
         
         <!-- Izquierda: Menú Hamburguesa -->
-        <div class="flex items-center justify-start">
-          <button id="menu-trigger-btn" class="group flex items-center gap-2.5 py-2 px-1 focus:outline-none cursor-pointer" aria-label="Abrir Menú" data-i18n-aria="nav_menu_aria">
+        <div class="flex items-center justify-start shrink-0">
+          <button id="menu-trigger-btn" class="group flex items-center gap-2 py-2 px-1 focus:outline-none cursor-pointer" aria-label="Abrir Menú" data-i18n-aria="nav_menu_aria">
             <div id="menu-trigger-icon" class="text-white group-hover:text-amber-200 transition-colors flex items-center">
               <i data-lucide="menu" class="w-5 h-5"></i>
             </div>
-            <span id="menu-trigger-text" class="text-xs font-bold uppercase tracking-widest text-white group-hover:text-amber-200 transition-colors font-sans" data-i18n="nav_menu">
+            <span id="menu-trigger-text" class="hidden sm:inline text-xs font-bold uppercase tracking-widest text-white group-hover:text-amber-200 transition-colors font-sans" data-i18n="nav_menu">
               Menú
             </span>
           </button>
         </div>
 
         <!-- Centro: Logo Marina Copán Centrado -->
-        <div class="flex items-center justify-center">
+        <div class="flex items-center justify-center min-w-0">
           <a href="../index.html" class="flex items-center group focus:outline-none py-1">
-            <img id="nav-logo-light" src="../assets/logos/logo horizontal.png" alt="Hotel Marina Copán" class="h-10 sm:h-12 md:h-13 w-auto object-contain brightness-0 invert transition-transform duration-300 group-hover:scale-105" loading="lazy" decoding="async" />
+            <img id="nav-logo-light" src="../assets/logos/logo horizontal.png" alt="Hotel Marina Copán" class="h-8 sm:h-12 md:h-13 w-auto max-w-[130px] sm:max-w-none object-contain brightness-0 invert transition-transform duration-300 group-hover:scale-105" loading="lazy" decoding="async" />
           </a>
         </div>
 
         <!-- Derecha: Switch Idioma + Botón Volver al Hotel -->
-        <div class="flex items-center justify-end gap-2 sm:gap-3.5">
+        <div class="flex items-center justify-end gap-1.5 sm:gap-3.5 shrink-0">
           <!-- Switch Idioma Moderno -->
           <div id="lang-toggle-container" class="lang-switch-modern font-sans" data-active-lang="es" role="group" aria-label="Language switcher">
             <div class="lang-switch-track">
@@ -113,7 +113,7 @@
           </div>
 
           <!-- Botón Volver al Hotel -->
-          <a href="../index.html" class="bg-neutral-900/85 hover:bg-neutral-950 text-white border border-white/25 hover:border-white/50 px-3 sm:px-5 py-2 rounded-xl text-xs font-bold uppercase tracking-wider shadow-md hover:shadow-lg flex items-center gap-2 group transition-all duration-300 cursor-pointer">
+          <a href="../index.html" class="bg-neutral-900/85 hover:bg-neutral-950 text-white border border-white/25 hover:border-white/50 px-2.5 sm:px-5 py-2 rounded-xl text-[10px] sm:text-xs font-bold uppercase tracking-wider shadow-md hover:shadow-lg flex items-center gap-1.5 sm:gap-2 group transition-all duration-300 cursor-pointer whitespace-nowrap">
             <i data-lucide="arrow-left" class="w-3.5 h-3.5 transition-transform duration-300 group-hover:-translate-x-1 text-amber-300"></i>
             <span><span class="hidden sm:inline" data-i18n="nav_back_hotel_prefix">Volver al </span><span data-i18n="nav_back_hotel_suffix">Hotel</span></span>
           </a>
@@ -135,7 +135,7 @@
   <!-- =======================================================================
        2. MODAL MENÚ FULLSCREEN (100vh)
        ======================================================================= -->
-  <div id="fullscreen-menu-overlay" class="fixed inset-0 z-[100] hidden items-center justify-center p-6 md:p-12 overflow-y-auto fullscreen-menu-overlay vignette-effect">
+  <div id="fullscreen-menu-overlay" class="fixed inset-0 z-[100] hidden items-start sm:items-center justify-center pt-20 pb-10 px-5 sm:p-12 overflow-y-auto fullscreen-menu-overlay vignette-effect">
     
     <div class="absolute inset-0 -z-10 overflow-hidden">
       <img src="../assets/fotografias/areas-comunes/pasillos, jardines y techos (1).webp" alt="Patios y corredores coloniales Hotel Marina Copán" class="w-full h-full object-cover scale-105 blur-sm" loading="lazy" decoding="async" />
@@ -504,8 +504,10 @@
       // 3. Ajuste dinámico de altura para evitar barras de desplazamiento dobles
       function adjustIframeHeight() {
         if (!iframe) return;
-        const navHeight = 80;
-        const availableHeight = Math.max(window.innerHeight - navHeight - 120, 750);
+        const isMobile = window.innerWidth < 640;
+        const minFallback = isMobile ? 560 : 750;
+        const offset = isMobile ? 150 : 200;
+        const availableHeight = Math.max(window.innerHeight - offset, minFallback);
         iframe.style.minHeight = `${availableHeight}px`;
       }
 

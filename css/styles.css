@@ -33,11 +33,14 @@ html {
   font-family: var(--font-sans);
   color: var(--color-secondary);
   background-color: var(--color-bg-white);
+  overflow-x: hidden;
+  max-width: 100%;
 }
 
 body {
   background-color: var(--color-bg-white);
   overflow-x: hidden;
+  max-width: 100%;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -165,6 +168,18 @@ body {
 
 .nav-accent .lang-switch-btn.is-active {
   color: #A81C53;
+}
+
+@media (max-width: 640px) {
+  .lang-switch-modern {
+    padding: 2px;
+  }
+  .lang-switch-btn {
+    min-width: 30px;
+    height: 23px;
+    padding: 0 8px;
+    font-size: 10px;
+  }
 }
 
 .font-editorial-serif {
@@ -611,9 +626,10 @@ h1, h2, h3, h4, .heading-serif {
   position: relative;
   border-radius: 1.25rem;
   overflow: hidden;
-  height: 480px;
-  min-width: 320px;
-  max-width: 380px;
+  height: 390px;
+  width: 82vw;
+  min-width: 265px;
+  max-width: 360px;
   flex-shrink: 0;
   cursor: pointer;
   transition: transform 0.5s var(--ease-luxury), box-shadow 0.5s var(--ease-luxury);
@@ -621,7 +637,10 @@ h1, h2, h3, h4, .heading-serif {
 
 @media (min-width: 640px) {
   .experience-card {
+    width: auto;
+    height: 480px;
     min-width: 380px;
+    max-width: 380px;
   }
 }
 
@@ -903,10 +922,18 @@ h1, h2, h3, h4, .heading-serif {
 .filter-tabs-wrapper {
   position: relative;
   display: inline-flex;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
   background-color: #F1F3F5;
   padding: 4px;
   border-radius: 9999px;
   border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.filter-tabs-wrapper::-webkit-scrollbar {
+  display: none;
 }
 
 .filter-pill-indicator {
@@ -925,15 +952,25 @@ h1, h2, h3, h4, .heading-serif {
 .filter-tab-btn {
   position: relative;
   z-index: 1;
-  padding: 8px 18px;
+  padding: 7px 13px;
   border-radius: 9999px;
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   color: #535559;
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: color 0.3s ease;
   cursor: pointer;
+}
+
+@media (min-width: 640px) {
+  .filter-tab-btn {
+    padding: 8px 18px;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+  }
 }
 
 .filter-tab-btn.active {
