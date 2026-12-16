@@ -1341,16 +1341,16 @@ const roomsData = [
       'assets/fotografias/habitaciones/suite-nupcial/SUITE HONEYMOON (24).webp',
       'assets/fotografias/habitaciones/suite-nupcial/SUITE HONEYMOON (26).webp'
     ],
-    description: '1 suite nupcial en planta baja con patio privado contiguo a la piscina colonial, jacuzzi de relajación profunda, cama King y acceso directo a los jardines interiores botánicos.',
-    amenities: ['Patio privado junto a la piscina', 'Jacuzzi de relajación profunda', 'Acceso directo a jardines botánicos', 'Desayuno buffet incluido', 'Amenidades VIP de bienvenida'],
+    description: '1 suite nupcial en planta baja con área de jardín privado a pasos de la piscina y bar, cama King y acceso directo a los jardines interiores botánicos.',
+    amenities: ['Área de jardín privado', 'A pasos de la piscina y bar', 'Acceso directo a jardines botánicos', 'Desayuno buffet incluido', 'Amenidades VIP de bienvenida'],
     en: {
       title: 'Honeymoon Suite (Bridal)',
       count: '1 Suite Available',
       tag: 'Ultimate Romance',
       capacity: '2 Guests',
       bed: '1 King Size Bed',
-      description: '1 ground-floor bridal suite with a private patio adjacent to the colonial pool, deep-soaking jacuzzi, King bed, and direct access to the interior botanical gardens.',
-      amenities: ['Private patio beside the pool', 'Deep-soaking jacuzzi', 'Direct botanical garden access', 'Buffet breakfast included', 'VIP welcome amenities']
+      description: '1 ground-floor bridal suite with a private garden area steps from the pool and bar, King bed, and direct access to the interior botanical gardens.',
+      amenities: ['Private garden area', 'Steps from the pool and bar', 'Direct botanical garden access', 'Buffet breakfast included', 'VIP welcome amenities']
     }
   },
   {
