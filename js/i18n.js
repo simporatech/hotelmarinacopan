@@ -37,8 +37,6 @@
       nav_book: 'Reservar',
       nav_back_hotel_prefix: 'Volver al ',
       nav_back_hotel_suffix: 'Hotel',
-      lobby_music_label: 'Música de Lobby',
-      lobby_music_aria: 'Control de música instrumental de lobby',
 
       // Fullscreen Menu
       menu_kicker: 'Hotel Marina Copán • Desde 1948',
@@ -233,8 +231,6 @@
       toast_direct_booking: 'Solicitud de reserva recibida con éxito. Nuestro equipo de recepción le contactará en breve.',
       toast_concierge_prefix: '¡Solicitud de Concierge enviada para',
       toast_concierge_suffix: '! Te atenderemos por WhatsApp (+504 9979-8531).',
-      toast_music_error: 'No se pudo cargar el archivo de audio de lobby.',
-      toast_music_blocked: 'Toca el botón "Música de Lobby" para activar el audio ambiental.',
       room_photos_expand: 'fotos (Ampliar)',
       room_details_btn: 'Ver Detalles',
       room_book_btn: 'Reservar',
@@ -283,8 +279,6 @@
       nav_book: 'Book Now',
       nav_back_hotel_prefix: 'Back to ',
       nav_back_hotel_suffix: 'Hotel',
-      lobby_music_label: 'Lobby Music',
-      lobby_music_aria: 'Control instrumental lobby music',
 
       // Fullscreen Menu
       menu_kicker: 'Hotel Marina Copán • Since 1948',
@@ -479,8 +473,6 @@
       toast_direct_booking: 'Reservation request received successfully. Our front desk team will contact you shortly.',
       toast_concierge_prefix: 'Concierge request sent for',
       toast_concierge_suffix: '! We will assist you via WhatsApp (+504 9979-8531).',
-      toast_music_error: 'Could not load the lobby audio file.',
-      toast_music_blocked: 'Tap the "Lobby Music" button to enable ambient audio.',
       room_photos_expand: 'photos (Expand)',
       room_details_btn: 'View Details',
       room_book_btn: 'Book Now',

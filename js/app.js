@@ -69,7 +69,6 @@ const lightboxState = {
 document.addEventListener('DOMContentLoaded', () => {
   initHeroVideo();
   initWeatherWidget();
-  initLobbyMusic();
   initGlobalLightbox();
   initGlobalCrossfade();
   initNavbar();
@@ -141,107 +140,6 @@ async function initWeatherWidget() {
     if (tempEl) tempEl.textContent = `26°C`;
   }
 }
-
-/* ==========================================================================
-   3. MÚSICA INSTRUMENTAL DE LOBBY (HOTEL MARINA COPÁN)
-   ========================================================================== */
-let isLobbyMusicPlaying = false;
-let lobbyAudio = null;
-
-function initLobbyMusic() {
-  lobbyAudio = document.getElementById('lobby-music-audio');
-  const pillBtn = document.getElementById('floating-lobby-pill');
-
-  if (!lobbyAudio) return;
-
-  // Volumen de fondo cálido y ambiental (45%)
-  lobbyAudio.volume = 0.45;
-
-  if (pillBtn) {
-    pillBtn.addEventListener('click', toggleLobbyMusic);
-  }
-
-  // Reproducción automática al ingresar a la web
-  attemptAutoPlayLobbyMusic();
-}
-
-function attemptAutoPlayLobbyMusic() {
-  if (!lobbyAudio) return;
-
-  const playPromise = lobbyAudio.play();
-  if (playPromise !== undefined) {
-    playPromise.then(() => {
-      isLobbyMusicPlaying = true;
-      updateLobbyMusicUI(true);
-    }).catch(() => {
-      // Si la política de autoplay estricta del navegador restringe el inicio sin interacción previa,
-      // se activa al primer clic, toque o scroll del usuario
-      isLobbyMusicPlaying = false;
-      updateLobbyMusicUI(false);
-
-      const unlockAudio = () => {
-        if (!isLobbyMusicPlaying && lobbyAudio) {
-          lobbyAudio.play().then(() => {
-            isLobbyMusicPlaying = true;
-            updateLobbyMusicUI(true);
-          }).catch(() => {});
-        }
-        window.removeEventListener('pointerdown', unlockAudio);
-        window.removeEventListener('click', unlockAudio);
-        window.removeEventListener('touchstart', unlockAudio);
-        window.removeEventListener('scroll', unlockAudio);
-        window.removeEventListener('keydown', unlockAudio);
-      };
-
-      window.addEventListener('pointerdown', unlockAudio, { once: true, passive: true });
-      window.addEventListener('click', unlockAudio, { once: true, passive: true });
-      window.addEventListener('touchstart', unlockAudio, { once: true, passive: true });
-      window.addEventListener('scroll', unlockAudio, { once: true, passive: true });
-      window.addEventListener('keydown', unlockAudio, { once: true, passive: true });
-    });
-  }
-}
-
-function toggleLobbyMusic() {
-  if (!lobbyAudio) return;
-  const isEn = getLang() === 'en';
-
-  if (!isLobbyMusicPlaying) {
-    lobbyAudio.play().then(() => {
-      isLobbyMusicPlaying = true;
-      updateLobbyMusicUI(true);
-      showToast(isEn ? '🎵 Playing: Instrumental Lobby Music' : '🎵 Reproduciendo: Música Instrumental de Lobby', 'success');
-    }).catch(() => {});
-  } else {
-    lobbyAudio.pause();
-    isLobbyMusicPlaying = false;
-    updateLobbyMusicUI(false);
-    showToast(isEn ? 'Lobby music paused' : 'Música de lobby en pausa', 'info');
-  }
-}
-
-function updateLobbyMusicUI(playing) {
-  const pillBtn = document.getElementById('floating-lobby-pill');
-  const labelEl = document.getElementById('floating-lobby-label');
-  const floatingWave = document.getElementById('floating-lobby-wave');
-  const isEn = getLang() === 'en';
-
-  if (playing) {
-    if (pillBtn) pillBtn.classList.add('playing');
-    if (labelEl) labelEl.textContent = isEn ? 'Lobby Music Active' : 'Música de Lobby Activa';
-    if (floatingWave) floatingWave.classList.remove('sound-wave-paused');
-  } else {
-    if (pillBtn) pillBtn.classList.remove('playing');
-    if (labelEl) labelEl.textContent = isEn ? 'Lobby Music' : 'Música de Lobby';
-    if (floatingWave) floatingWave.classList.add('sound-wave-paused');
-  }
-}
-
-window.addEventListener('hmc:languageChanged', () => {
-  updateLobbyMusicUI(isLobbyMusicPlaying);
-});
-
-window.toggleLobbyMusic = toggleLobbyMusic;
 
 /* ==========================================================================
    4. DYNAMIC GLOBAL CROSSFADE & KEN BURNS ENGINE
